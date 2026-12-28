@@ -11,9 +11,8 @@ resume-zh = { cmd = "quarto render resume_embodied_ai_zh.qmd", cwd = "resume" }
 
 # Website (Astro + Tailwind, lives in web/)
 install = { cmd = "pnpm install --frozen-lockfile", cwd = "web" }
-copy-resume = "mkdir -p web/public && cp resume/Resume_WongWeiMing.pdf resume/简历_黄韦茗.pdf web/public/"
-dev = { cmd = "pnpm dev", cwd = "web", depends-on = ["install", "copy-resume"] }
-build = { cmd = "pnpm build", cwd = "web", depends-on = ["install", "copy-resume"] }
+dev = { cmd = "pnpm dev", cwd = "web", depends-on = ["install"] }
+build = { cmd = "pnpm build", cwd = "web", depends-on = ["install"] }
 preview = { cmd = "pnpm preview", cwd = "web", depends-on = ["build"] }
 
 [activation.env]

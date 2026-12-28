@@ -1,14 +1,89 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-
-const projects = (await getCollection('projects')).sort((a, b) => b.data.start.valueOf() - a.data.start.valueOf());
+import {getCollection} from 'astro:content'
+import PageHeading from '../../components/PageHeading.astro'
+import Base from '../../layouts/Base.astro'
+import Arrow from '@lucide/astro/icons/arrow-up-right'
+import ProjectThumb from '../../components/ProjectThumb.astro'
+import {url} from '../../lib/url'
+const features=['vlash-piper','underwater-da3','mdp-ackermann-car','scout-piper-mobile-manipulator']
+const rank=(id:string)=>features.includes(id)?features.indexOf(id):features.length
+const projects=(await getCollection('projects')).sort((a,b)=>rank(a.id)-rank(b.id)||b.data.start.valueOf()-a.data.start.valueOf())
+const filters={
+  All: /./,
+  'ROS & autonomy': /ROS|Nav2|VIO|MoveIt|Hybrid A|Behaviour trees|Behavior Trees/i,
+  'Vision & 3D': /Depth|Vision|RGB-D|VIO|YOLO|3D LMM|DINOv2|RealSense/i,
+  'Robot learning': /Grasping|VLA|VLM|Embodied AI|MuJoCo/i,
+  'VLA & VLM': /VLA|VLM|LLaVA|VILA/i,
+}
+const accents:Record<string,string>={
+  'vlash-piper':'iris','underwater-da3':'ocean','mdp-ackermann-car':'sunset',
+  'scout-piper-mobile-manipulator':'sunset','vlm-behavior-planning-auv':'ocean',
+  'llava-3d-scaling':'iris','mate-rov-brittle-stars':'ocean','grconvnet-grasping':'iris',
+}
+import {headlines} from '../../lib/projectTitles'
 ---
-
 <Base title="Projects" description="Research and engineering projects in robotics and embodied AI.">
-  <h1 class="pt-6 text-2xl font-semibold tracking-tight">Projects & Research</h1>
-  <div class="mt-8 grid gap-4">
-    {projects.map((project) => <ProjectCard project={project} />)}
+  <PageHeading title="Projects">From ROS 2 navigation and computer vision to learned robot policies.</PageHeading>
+  <div class="filters" role="group" aria-label="Filter projects">
+    {Object.keys(filters).map((key,i)=><button data-tone={['blue','sunset','blue','ocean','iris'][i]} aria-pressed={key==='All'}>{key}</button>)}
+    <output>{projects.length} projects</output>
+  </div>
+  <div class="gallery" data-all="true">
+    {projects.map(({id,data})=>{
+      const topics=Object.entries(filters).filter(([,test])=>test.test(data.tags.join(' '))).map(([key])=>key)
+      return <article data-tone={accents[id]??"blue"} data-feature={features.includes(id)||undefined} data-topics={JSON.stringify(topics)}>
+        <a href={url('/projects/'+id+'/')}>
+          <ProjectThumb id={id}/>
+          <h2>{headlines[id]??data.title}<Arrow size={21} aria-hidden="true"/></h2>
+          <p>{id==='mdp-ackermann-car'?'Our ROS 2 car read signs, navigated around obstacles and won Task 2 with an eight-second run.':data.summary}</p>
+          <small>{data.period}{data.ongoing&&' · ongoing'}</small>
+          <ul>{data.tags.slice(0,4).map(tag=><li>{tag}</li>)}</ul>
+        </a>
+      </article>
+    })}
   </div>
 </Base>
+<style>
+ .filters,ul{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+ .filters{margin-bottom:24px}
+ button{padding:7px 14px;font-size:14px;border:1px solid var(--line);border-radius:22px;cursor:pointer;font-weight:600}
+ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ button:not(:first-child):before{content:'';display:inline-block;border-radius:50%;background:var(--tone);width:7px;height:7px;margin:0 7px 1px 0}
+ button[aria-pressed=true]:not(:first-child){border-color:var(--tone);color:var(--tone);background:var(--tint)}
+ button:hover{border-color:var(--tone)}
+ output{margin-left:auto;font-size:14px}
+ .gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 24px}
+ article{grid-column:span 2;min-width:0}
+ .gallery[data-all=true] article[data-feature]{grid-column:span 3}
+ .gallery[data-all=true] article[data-feature] :global(.thumb){aspect-ratio:16/9}
+ article a{display:flex;flex-direction:column;height:100%;border-radius:var(--curve)}
+ h2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:21px;line-height:1.24;letter-spacing:-.04em;margin:17px 0 8px;font-weight:650}
+ .gallery[data-all=true] article[data-feature] h2{font-size:clamp(22px,2vw,27px)}
+ h2 :global(svg){flex:none;color:var(--tone);transition:transform .22s}
+ a:hover h2 :global(svg){transform:translate(2px,-2px)}
+ a:hover h2,a:focus-visible h2{color:var(--tone)}
+ article p,output,small{color:var(--muted)}
+ article p{line-height:1.56;font-size:15px;margin:0 0 14px}
+ small{font-size:13px;margin:auto 0 12px}
+ ul{gap:5px;align-content:flex-start}
+ li{font-size:12px;border-radius:6px;padding:4px 9px;background:var(--tint);color:var(--tone);font-weight:560}
+ @media(max-width:970px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}article,.gallery[data-all=true] article[data-feature]{grid-column:span 1}}
+ @media(max-width:650px){.gallery{grid-template-columns:1fr;gap:36px}output{display:none}button{font-size:13px;padding:6px 11px}}
+</style>
+<script>
+ const buttons=document.querySelectorAll<HTMLButtonElement>('.filters button')
+ const cards=document.querySelectorAll<HTMLElement>('article[data-topics]')
+ buttons.forEach(button=>button.onclick=()=>{
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+   document.querySelector<HTMLElement>('.gallery')!.dataset.all=String(button.textContent==='All')
+   let count=0
+   cards.forEach(card=>{
+     card.hidden=!JSON.parse(card.dataset.topics!).includes(button.textContent)
+     if(!card.hidden)count++
+   })
+   document.querySelector('output')!.textContent=count+(count===1?' project':' projects')
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     document.querySelector('.gallery')!.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240})
+   }
+ })
+</script>

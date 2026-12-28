@@ -1,0 +1,46 @@
+---
+import {url} from '../lib/url'
+import Rotate from '@lucide/astro/icons/rotate-3d'
+const {model='piper',cover=false}=Astro.props
+const names:Record<string,string>={piper:'PiPER',car:'MDP car',kraken:'Kraken',waffle:'TurtleBot3 Waffle'}
+const name=names[model]
+---
+<robot-rig data-key={model} data-base={url('/')} data-cover={String(cover)}>
+ <div class="rig-scene">
+  <img src={url('/'+(model==='piper'?'models/piper.png':'scene/'+model+'.webp'))} alt={name} />
+  <canvas aria-label={name+' model. Drag or use arrow keys to turn. Press Enter to inspect.'} tabindex="0" role="button"></canvas>
+  <span class="rig-label" hidden></span>
+ </div>
+ <div class="rig-caption"><span><Rotate size={16}/> Drag to rotate</span><button type="button" aria-expanded="false">Inspect {name} +</button></div>
+ <div class="rig-inspect" hidden>
+  <button class="rig-close" aria-label="Close inspector">×</button>
+  <strong>{name}</strong>
+  {model==='piper'&&<><p>Six joints and a wrist-mounted RealSense. Scrub the recorded ball-sorting demonstration.</p><label>Frame <output>461</output> / 836<input aria-label="PiPER recording frame" type="range" min="0" max="835" value="460"/></label></>}
+  {model==='car'&&<><p>Turn the front wheels using the steering limits from the car’s robot description.</p><label>Steering <output>0°</output><input aria-label="Steering angle" type="range" min="-32.5" max="43" step=".5" value="0"/></label></>}
+  {model==='kraken'&&<><p>Explore the thruster placement on Mecatron’s underwater vehicle.</p><label>Thruster separation<input aria-label="Thruster separation" type="range" min="0" max="100" value="0"/></label></>}
+  {model==='waffle'&&<p>The laser scanner maps free space and the boundaries of unexplored areas.</p>}
+ </div>
+</robot-rig>
+<script>
+ import {mount} from '../lib/rig.js'
+ for(const el of document.querySelectorAll('robot-rig'))mount(el)
+</script>
+<style is:global>
+ robot-rig{display:block;position:relative;height:100%;min-height:220px;--mono:ui-monospace,monospace}
+ .rig-scene{position:absolute;inset:0 0 30px;isolation:isolate}
+ .rig-scene canvas,.rig-scene img{width:100%;height:100%;position:absolute;object-fit:contain}
+ .rig-scene img{padding:6%;filter:drop-shadow(0 16px 16px #2224)}
+ .rig-scene canvas{cursor:grab;touch-action:pan-y;transition:filter .25s}
+ .rig-scene canvas:active{cursor:grabbing}
+ .rig-scene canvas[data-hit],.rig-scene canvas:focus-visible{filter:drop-shadow(1px 0 0 var(--link)) drop-shadow(-1px 0 0 var(--link)) drop-shadow(0 1px 0 var(--link)) drop-shadow(0 -1px 0 var(--link))}
+ .rig-label{position:absolute;transform:translate(-50%,-110%);font:12px var(--mono);color:white;background:#14171f;padding:8px 12px;pointer-events:none;white-space:nowrap;border-radius:4px}
+ .rig-caption{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+ .rig-caption span{display:flex;align-items:center;gap:9px}
+ .rig-caption button{font:inherit;color:var(--link);padding:7px 0;cursor:pointer}
+ .rig-inspect{position:absolute;bottom:36px;right:0;width:min(294px,96%);font-size:14px;line-height:1.5;padding:17px 20px;background:var(--paper);box-shadow:0 12px 60px #0002;border:1px solid var(--line);border-radius:9px}
+ .rig-inspect p{margin:7px 0 12px;font-size:14px;color:var(--muted)}
+ .rig-inspect label{font:12px var(--mono)}
+ .rig-inspect input{width:100%;margin-top:10px;accent-color:var(--link)}
+ .rig-close{position:absolute;right:12px;top:6px;font-size:24px;cursor:pointer}
+ robot-rig[data-off] .rig-caption span{visibility:hidden}
+</style>

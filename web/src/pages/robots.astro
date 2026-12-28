@@ -1,0 +1,160 @@
+---
+import overview from '../lib/overview.js?raw'
+import Base from '../layouts/Base.astro'
+import ExhibitPlots from "../components/ExhibitPlots.astro"
+import {getCollection} from 'astro:content'
+import {url} from '../lib/url'
+import '../styles/story.css'
+import TechStack from '../components/TechStack.astro'
+import Selected from '../components/Selected.astro'
+import Arrow from '@lucide/astro/icons/arrow-up-right'
+import Grid from '@lucide/astro/icons/layout-grid'
+import Next from '@lucide/astro/icons/arrow-right'
+import Prev from '@lucide/astro/icons/arrow-left'
+import Reset from '@lucide/astro/icons/rotate-ccw'
+import Plus from '@lucide/astro/icons/plus'
+import Minus from '@lucide/astro/icons/minus'
+import Layers from '@lucide/astro/icons/layers'
+import Code from '@lucide/astro/icons/code-xml'
+import Rotate from '@lucide/astro/icons/rotate-3d'
+import {chapters,tour,groups} from '../lib/chapters'
+import {headlines} from '../lib/projectTitles'
+import motion from '../lib/motion.js?raw'
+import hardware from '../lib/hardware.js?raw'
+import explore from '../lib/explore.js?raw'
+import flight from '../components/Flight.svelte?raw'
+import g1 from '../lib/g1.js?raw'
+const sourceFiles:Record<string,string>={'overview.js':overview,'motion.js':motion,'hardware.js':hardware,'explore.js':explore,'Flight.svelte':flight,'g1.js':g1}
+function snippet([file,match,count]:typeof tour[number]['source']){
+ const lines=sourceFiles[file].split('\n')
+ const line=lines.findIndex(l=>l.includes(match))
+ if(line<0)throw Error('Missing gallery example in '+file)
+ const indent=lines[line].search(/\S/)
+ return lines.slice(line,line+count).map(l=>l.slice(indent)).join('\n')
+}
+const asset=(m:string)=>url('/models/'+m+(['g1','omninxt','waveshare'].includes(m)?'.zip':'.glb'))
+const projects=await getCollection('projects')
+const seen=new Set([...chapters.map(c=>c.project),...tour.flatMap(s=>s.links.map(l=>l[1].split('/')[0]))])
+const more=projects.filter(p=>!seen.has(p.id)).sort((a,b)=>+b.data.start- +a.data.start)
+const stops=tour.map(t=>({keys:t.models,name:t.name,poster:t.models.length?url('/scene/'+t.poster+'.webp'):null,color:t.accent,light:t.light}))
+const timeline=[{name:'Overview',color:'#7c49de',light:'#b79aff',poster:null},...stops.slice(1)]
+---
+<Base title="Robot gallery">
+ <div id="journey" style={'--steps:'+timeline.length}>
+  <section id="story" data-chapter="intro" aria-label="Robotics exhibition" data-tour={JSON.stringify(stops)}>
+   <canvas id="field" aria-hidden="true"></canvas>
+   <canvas id="currents" aria-hidden="true"></canvas>
+   <div id="prologue" aria-hidden="true"></div>
+   <canvas id="signals" aria-hidden="true"></canvas>
+   <div id="relay" aria-hidden="true" hidden>
+    {[0,1].map(()=><figure><canvas hidden></canvas><img alt="" hidden/><figcaption></figcaption></figure>)}
+   </div>
+   <nav id="overview" aria-label="Robot overview" hidden inert>
+    <h1>Robot gallery</h1>
+    <div class="orbit" style={'--rows:'+Math.ceil(groups.length/4)}>
+     {groups.map(g=>
+      <button class="satellite" data-target={g.i} data-key={g.models[0]} style={'--tone:'+g.accent+';--night:'+g.light} aria-label={'Explore '+g.topic+' with '+g.name}>
+       <span class="mini"><img src={stops[g.i].poster!} alt="" draggable="false"/></span>
+       <span class="board-label"><strong>{g.topic}<Arrow size={14}/></strong><small>{g.name}</small></span>
+      </button>)}
+    </div>
+    <div class="orbit-caption">
+     {groups.map(g=>
+      <button data-caption={g.i} style={'--tone:'+g.accent+';--night:'+g.light} hidden>
+       <b>{g.name}<Arrow size={18}/></b><span>{g.summary}</span>
+      </button>)}
+    </div>
+   </nav>
+   <div class="gallery-frame">
+    <div class="narrative">
+     {tour.map(({title,eyebrow,detail,links},i)=>
+      <article class="plate" hidden={i!==0}>
+       {i>0&&<>
+         <div class="eyebrow"><i></i>{eyebrow}</div>
+         <h2>{title[0]} <em>{title[1]}</em></h2>
+         <p>{detail}</p>
+         <div class="actions">{links.map(([label,path])=>path.startsWith('@')?
+           <button id={path.slice(1)} disabled>{label} <Plus size={14}/></button>:
+           <a href={url('/projects/'+path)}>{label}<Arrow size={15}/></a>)}
+         </div>
+        </>
+       }
+      </article>
+     )}
+    </div>
+    <div id="stage" inert>
+     <div class="scene">
+      <ExhibitPlots/>
+      <img id="poster" alt="" hidden/>
+      <canvas id="robot" tabindex="0" aria-label="Drag or use the arrow keys to rotate the robot. Enter opens its project."></canvas>
+     </div>
+     <div id="hover-note" hidden></div>
+     <div id="robot-links" aria-label="Robot projects">
+      <small id="legend"></small>
+      {chapters.map(c=><a href={url('/projects/'+c.project+'/'+(c.model==='waveshare'?'?base=tracked#demo':''))} data-model={c.model} data-id={c.id} data-src={asset(c.model)} title={c.text} hidden>{c.name}<Arrow size={13}/></a>)}
+     </div>
+    </div>
+    <div class="desk">
+     <div class="tools">
+      <span id="drag-hint"><Rotate size={18}/>Drag to rotate</span>
+      <button id="layers" hidden title="Exploded view" aria-label="Exploded view" aria-pressed="false"><Layers size={18}/></button>
+      <button id="zoom-out" title="Zoom out" aria-label="Zoom out"><Minus size={17}/></button>
+      <button id="zoom-in" title="Zoom in" aria-label="Zoom in"><Plus size={17}/></button>
+      <button id="reset-view" title="Reset camera" aria-label="Reset camera"><Reset size={16}/></button>
+      <button id="motion" aria-label="Pause motion"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg></button>
+      <button id="source" aria-expanded="false" aria-controls="notes" title="How it works" aria-label="How it works"><Code size={19}/></button>
+     </div>
+     <aside id="notes" hidden>
+      <button id="dismiss" aria-label="Close code">×</button>
+      {tour.map(({source},i)=><section hidden={i!==0}>
+       <small>{source[0]} · {i===3||i===4?'Demo':'Viewer'}</small>
+       <p>{source[3]}</p><pre><code>{snippet(source)}</code></pre>
+      </section>)}
+     </aside>
+     <button id="all-robots" aria-label="Robot overview" title="Robot overview" hidden><Grid size={15}/><span>Overview</span></button>
+     <nav id="transport" aria-label="Exhibition chapters">
+      <button class="step back" title="Previous chapter" aria-label="Previous chapter"><Prev size={18}/></button>
+      <div class="reel">
+       <div class="readout"><strong id="now">Overview</strong><span id="percent">0%</span></div>
+       <div class="track">
+        {timeline.map(({name,poster,color,light},i)=>
+         <button aria-label={'Go to '+name} style={'--chip:'+color+';--night:'+light} data-index={i}>
+          <span class="peek">{poster&&<img src={poster} loading="lazy" alt=""/>}{name}</span>
+          <svg aria-hidden="true" viewBox="0 0 36 26" preserveAspectRatio="none">{Array.from({length:8},(_,j)=><rect x={j*4.3} y={24-([11,20,9,15,7,21,17,10][(j+3*i)%8])} width="2.4" height={[11,20,9,15,7,21,17,10][(j+3*i)%8]} rx="1"/>)}</svg>
+         </button>)}
+        <div id="needle"></div>
+       </div>
+      </div>
+      <button class="step next" title="Next chapter" aria-label="Next chapter"><Next size={18}/></button>
+     </nav>
+    </div>
+   </div>
+  </section>
+ </div>
+ <section id="research">
+  <div class="eyebrow"><i></i>Research &amp; computer vision</div>
+  {more.map(({id,data})=><a href={url('/projects/'+id+'/')}><span>{headlines[id]??data.title}</span><small>{data.tags.slice(0,2).join(' / ')}</small><Arrow/></a>)}
+ </section>
+ <Selected/>
+ <dialog id="urdf-view" aria-labelledby="urdf-title">
+  <div class="tools">
+   <strong id="urdf-title">Unitree G1 · Dex3</strong>
+   <form method="dialog"><button aria-label="Close URDF viewer">Close ×</button></form>
+  </div>
+  <div class="tools" aria-label="Camera presets">
+   <button data-part="body">Full robot</button><button data-part="head">Head</button><button data-part="hand">Dex3 hand</button>
+   <button id="oak" aria-pressed="false">+ OAK-D Pro W</button>
+  </div>
+  <div id="oak-status" role="status" hidden></div>
+  <canvas aria-label="G1 in the URDF zero pose"></canvas>
+  <div class="tools">
+   <span>Zero pose · Drag to orbit · Pinch or scroll to zoom</span>
+   <a href={url('/models/g1.zip')} download>Stock URDF + STL ↓</a>
+  </div>
+ </dialog>
+ <TechStack compact/>
+</Base>
+<script>
+ import {startStory} from '../lib/story.js'
+ startStory()
+</script>

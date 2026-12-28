@@ -1,4 +1,7 @@
 ---
+import Rig from '../../components/Rig.astro'
+import Demos from "../../components/Demos.svelte";
+import {demos} from "../../lib/demos.js";
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
@@ -12,19 +15,38 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 
+import {chapters} from '../../lib/chapters'
 const { project } = Astro.props;
+const viewer=chapters.find(c=>c.project===project.id)
 const { title, summary, period, context, award, team, tags, github, docs, youtube, video, ongoing } = project.data;
 const { Content } = await render(project);
 ---
 
 <Base title={title} description={summary}>
-  <a href={url('/projects/')} class="text-sm text-zinc-500 no-underline hover:text-accent">← Projects</a>
-  <h1 class="mt-4 text-2xl font-semibold tracking-tight">{title}</h1>
-  <p class="mt-2 text-sm text-zinc-500">
-    {period}{ongoing && ' · ongoing'}{context && ` · ${context}`}
-  </p>
-  {team && <p class="mt-1 text-sm text-zinc-500">With {team}</p>}
-  {award && <p class="mt-2 text-sm font-medium text-amber-700 dark:text-amber-400">🏆 {award}</p>}
+  <div class="project-intro">
+    <a class="back" href={url('/projects/')}>← All projects</a>
+    <h1>{title.replace(' · ', '\u00a0· ')}</h1>
+    <p class="summary">{summary}</p>
+    <div class="facts"><span>{period}{ongoing && ' · ongoing'}</span>
+      {context && <span>{context}</span>}{team && <span>With {team}</span>}
+    </div>
+    {award && <p class="recognition"><a href={url('/about/#awards')}>{award} ↗</a></p>}
+    <div class="resources">
+      {viewer && <a href={url('/robots/#'+viewer.id)}>{'View '+viewer.name+' in 3D'} ↗</a>}
+      {docs && <a href={docs}>Documentation ↗</a>}
+      {github && <a href={github}>Code on GitHub ↗</a>}
+    </div>
+  </div>
+  {viewer && ['car','piper','kraken','waffle'].includes(viewer.model) && <details class="workbench" id="hardware">
+    <summary>Hardware workbench <span>{viewer.name} · 3D</span></summary>
+    <div><Rig model={viewer.model}/></div>
+  </details>}
+  {project.id==='uav-vio-evaluation'&&<section class="flight-video" id="flight-recording">
+    <h2>Flight recording</h2>
+    <video controls playsinline muted preload="none" poster={url('/scene/flight.webp')} src={url('/lab/flight.mp4')} aria-label="HKUST quadrotor flight"></video>
+    <p>The 3D viewer uses the <a href="https://github.com/HKUST-Aerial-Robotics/HKUST-ELEC5660-Introduction-to-Aerial-Robotics">ELEC5660 simulator</a> OmniNxt, converted from USD to a visual <a href={url('/models/omninxt.zip')} download>URDF and meshes</a>. The recording shows the flight experiment.</p>
+  </section>}
+  {demos.some(d=>d[0]===project.id) && <Demos project={project.id} client:visible/>}
 
   {
     youtube && (
@@ -50,9 +72,42 @@ const { Content } = await render(project);
     <Content />
   </div>
 
-  <div class="mt-8 flex flex-wrap items-center gap-3">
-    {docs && <a href={docs} class="rounded-md border border-zinc-300 px-3 py-1.5 text-sm no-underline hover:border-accent dark:border-zinc-700">Docs</a>}
-    {github && <a href={github} class="rounded-md border border-zinc-300 px-3 py-1.5 text-sm no-underline hover:border-accent dark:border-zinc-700">Code on GitHub</a>}
-    {tags.map((tag) => <span class="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">{tag}</span>)}
-  </div>
+  <div class="topics">{tags.map(tag=><span>{tag}</span>)}</div>
+  <a class="back" href={url('/projects/')}>← All projects</a>
 </Base>
+<style>
+ .flight-video{margin:22px 0;max-width:720px}
+ .flight-video video{width:100%;border-radius:14px;margin:12px 0}
+ .flight-video p{color:var(--muted);font-size:14px}
+ .flight-video a{color:var(--link)}
+ .project-intro{padding-top:var(--page-start);margin-bottom:36px}
+ h1{font-size:var(--article-title);font-weight:620;line-height:1.09;margin:24px 0 18px;overflow-wrap:anywhere;letter-spacing:-.055em}
+ .summary{font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:68ch;letter-spacing:-.014em}
+ .facts,.resources,.topics{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+ .facts{color:var(--muted);margin-top:22px}
+ .recognition{font-weight:640;font-size:15px;margin-top:10px;color:var(--sunset)}
+ .resources:not(:empty){margin-top:22px}
+ .back,.resources a{color:var(--link)}
+ .back{font:12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}.resources a{font-weight:620;font-size:14px}
+ a:hover{text-decoration:underline}
+ .prose{padding-top:24px;border-top:1px solid var(--line);line-height:1.7}
+ .topics{margin:26px 0 40px;gap:6px}
+ .topics span{background:var(--wash);color:var(--muted);padding:5px 10px;border-radius:6px;font-size:13px}
+</style>
+
+<style>
+ .workbench{margin:24px 0;border-block:1px solid var(--line);padding:16px 0}
+ .workbench summary{cursor:pointer;font-weight:610;font-size:18px;letter-spacing:-.03em}
+ .workbench summary span{float:right;font-size:14px;font-weight:470;color:var(--link)}
+ .workbench>div{height:clamp(350px,54vh,600px);margin-top:16px;background:radial-gradient(var(--line) .65px,transparent .75px) 50% 50%/22px 22px}
+ @media(max-width:560px){.workbench summary span{display:block;float:none;margin-left:20px}}
+</style>
+
+<script>
+ function reveal(){
+  const bench=document.querySelector<HTMLDetailsElement>('#hardware')
+  if(location.hash==='#hardware'&&bench){bench.open=true;bench.scrollIntoView()}
+ }
+ reveal()
+ window.addEventListener('hashchange',reveal)
+</script>

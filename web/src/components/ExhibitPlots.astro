@@ -1,0 +1,77 @@
+---
+import {initial,solve} from '../lib/inspection.js'
+import {simulate,x,y} from '../lib/explore.js'
+import flight from '../../public/lab/curved_eight.json'
+import episode from '../../public/lab/episode33.json'
+
+// Generate the paths at build time so the full solver and logs stay off the home page.
+type Pair=number[]
+function path(points:Pair[]){
+ return points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('')
+}
+const inspection=solve(initial)
+const project=([x,y]:Pair)=>[400+(x-100)*3.3+(y-100)*.78,410-(y-100)*1.55]
+const arena=path([[0,0],[200,0],[200,200],[0,200],[0,0]].map(project))
+const grid=simulate(45,4).at(-1)!
+const cell=(i:number)=>[59+x(i)*16.2,55+y(i)*14.5]
+const walls=Array.from(grid.grid.entries()).filter(([,v])=>v===2).map(([i])=>cell(i))
+const trace=(k:number)=>flight.map(r=>{
+ const x=r[k],y=r[k+1],z=r[k+2]
+ return [y*.866-x*.5,-z*.906-(y*.5+x*.866)*.423]
+})
+const bounds=trace(1)
+const fit=(i:number)=>{
+ const a=bounds.map(p=>p[i]),lo=Math.min(...a),hi=Math.max(...a)
+ return (v:number)=>(v-lo)/(hi-lo)*(i?415:750)+(i?80:25)
+}
+const px=fit(0),py=fit(1)
+const flightPath=(k:number)=>path(trace(k).map(([a,b])=>[px(a),py(b)]))
+const samples=episode.slice(240,781).filter((_,i)=>i%3===0)
+const angles=[0,1,2].map(j=>path(samples.map((row,i)=>[20+760*i/(samples.length-1),330+row[j]*1.34])))
+---
+<div class="plots" aria-hidden="true">
+ <svg data-plot="car" viewBox="0 0 800 600" preserveAspectRatio="none">
+  <path d={arena} opacity=".42" stroke-dasharray="3 4"/>
+  {initial.map(a=>project(a)).map(([x,y])=><path transform={'translate('+x+' '+y+')'} d="M-12 -7H9L12 7H-9Z" fill="currentColor"/>)}
+  <path class="draw" d={path(inspection.path.map(project))} pathLength="1"/>
+  {inspection.stops.map(s=>project(inspection.path[s.at])).map(([cx,cy])=><circle cx={cx} cy={cy} r="5" fill="var(--paper)"/>)}
+ </svg>
+ <svg data-plot="omninxt" viewBox="0 0 800 600" preserveAspectRatio="none">
+  <path d={flightPath(1)} stroke="var(--muted)" stroke-dasharray="4 6" opacity=".75"/>
+  <path class="draw" d={flightPath(7)} pathLength="1"/>
+  <path class="pulse" d={flightPath(7)} pathLength="1"/>
+ </svg>
+ <svg data-plot="waffle" viewBox="0 0 800 600" preserveAspectRatio="none">
+  {walls.map(([x,y])=><rect x={x-5} y={y-5} width="11" height="11" rx="1" fill="currentColor" stroke="none" opacity=".4"/>)}
+  <path class="draw" d={path(grid.path.map(cell))} pathLength="1"/>
+  <path class="pulse" d={path(grid.path.map(cell))} pathLength="1"/>
+ </svg>
+ <svg data-plot="scout" viewBox="0 0 800 600" preserveAspectRatio="none">
+  <g transform="matrix(1 -.12 .31 .95 -90 109)">
+   <path d="M97 157H690V511H97ZM310 157V335H460V157" stroke-width="5" opacity=".22"/>
+   <path class="draw" d="M189 220V437H578V220" pathLength="1"/>
+   <path class="pulse" d="M189 220V437H578V220" pathLength="1"/>
+   {[[189,220],[189,437],[578,437],[578,220]].map(([cx,cy])=><circle cx={cx} cy={cy} r="7" fill="var(--paper)"/>)}
+  </g>
+ </svg>
+ <svg data-plot="piper" viewBox="0 0 800 600" preserveAspectRatio="none">
+  {angles.map((d,i)=><path class="draw" d={d} pathLength="1" opacity={.55+.2*i}/>)}
+  <path class="pulse" d={angles[0]} pathLength="1"/>
+ </svg>
+ <svg data-plot="g1" viewBox="0 0 800 600">
+  <circle cx="400" cy="268" r="230" opacity=".42"/>
+  <circle cx="400" cy="268" r="248" stroke-dasharray="1 8" stroke-width="8" opacity=".55"/>
+  <path d="M400 40A228 228 0 0 1 628 268M400 496A228 228 0 0 1 172 268" class="draw" pathLength="1" stroke-width="4"/>
+ </svg>
+</div>
+<style>
+ .plots,.plots svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ svg{stroke:var(--accent);color:var(--accent);stroke-width:1.8;stroke-linejoin:round;fill:none;opacity:0}
+ svg.on{opacity:var(--reveal,.85)}
+ .on .draw{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--reveal,1));animation:plot 1.35s cubic-bezier(.2,.6,.24,1)}
+ .pulse{stroke-dasharray:.012 .988;stroke-width:5;stroke-linecap:round}
+ .on .pulse{animation:trace 7s linear infinite}
+ :global(.paused) .plots svg path{animation:none}
+ @keyframes trace{to{stroke-dashoffset:-1}}
+ @keyframes plot{from{stroke-dashoffset:1}}
+</style>

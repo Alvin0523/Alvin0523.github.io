@@ -1,0 +1,46 @@
+---
+import {getCollection} from 'astro:content'
+import PageHeading from '../components/PageHeading.astro'
+import Base from '../layouts/Base.astro'
+import {url} from '../lib/url'
+import '../styles/journal.css'
+const papers=(await getCollection('publications')).filter(p=>p.data.visible).sort((a,b)=>b.data.year-a.data.year)
+const work=[
+ ['2026','VLASH-PiPER','What changes when inference overlaps with motion? We compared two schedules for running π0.5 on an embedded GPU.','vlash-piper'],
+ ['2026','Underwater depth estimation','Adapting Depth Anything 3 to underwater images reduced absolute relative error by 59% on MIMIR-UW SeaFloor.','underwater-da3'],
+ ['2026','Scaling LLaVA-3D','Spatial clustering cut the visual input from about 3,096 tokens to 512. ScanQA validation EM@1 rose from 46.2% to 48.8%.','llava-3d-scaling'],
+ ['2024–25','Underwater mission planning','I used a vision-language model on a Jetson Orin NX to assemble behaviour trees for an autonomous underwater vehicle.','vlm-behavior-planning-auv']
+]
+---
+<Base title="Research" description="Map-informed robot learning, embodied perception and autonomy at NTU and HKUST.">
+ <div class="journal">
+  <PageHeading title="Research">I study how robots use visual information and spatial memory to decide what to do next.</PageHeading>
+  <a class="focus-study" href={url('/projects/map-informed-vla/')}>
+   <div><small>In progress · Final-year project</small>
+    <h2>Can a map help a robot plan several steps ahead?</h2>
+    <p>I’m exploring map-informed vision-language-action policies with Prof. Yoonchang Sung and industry mentor Dr. Dikai Liu.</p>
+    <span>Research overview ↗</span>
+   </div>
+   <svg viewBox="0 0 300 220" role="img" aria-label="Concept illustration of a planned route through a floor map">
+    <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="currentColor" opacity=".4"/></pattern></defs>
+    <rect width="300" height="220" fill="url(#grid)"/>
+    <g stroke="currentColor" stroke-width="5" fill="none"><path d="M34 187V33H265V187H34 M34 84H84V33 M139 33V84H214V142 M95 110V142H152V187 M265 99H242"/></g>
+    <path d="M58 159V118Q58 99 77 99H94Q112 99 112 114Q112 119 119 119H163Q180 119 180 136V145Q180 161 195 161H217Q229 161 229 148V59" stroke="var(--sunset)" fill="none" stroke-width="3" stroke-dasharray="5 4"/>
+    <circle cx="58" cy="159" r="7" fill="var(--sunset)"/><circle cx="229" cy="59" r="12" stroke="var(--sunset)" fill="none" stroke-width="2"/><circle cx="229" cy="59" r="5" fill="var(--sunset)"/>
+   </svg>
+  </a>
+  {papers.length>0&&<section id="publications">
+   <h2 class="subhead">Publications</h2>
+   {papers.map(({data:p})=><article class="entry"><small>{p.year} · {p.status}</small><div>
+    <h2>{p.title}</h2><p>{p.authors} · {p.venue}</p>
+    <nav><a href={p.pdf}>PDF ↗</a>{p.doi&&<a href={p.doi}>DOI ↗</a>}{p.code&&<a href={p.code}>Code ↗</a>}{p.project&&<a href={url('/projects/'+p.project+'/')}>Project ↗</a>}</nav>
+    {p.bibtex&&<details><summary>BibTeX</summary><code>{p.bibtex}</code></details>}
+   </div></article>)}
+  </section>}
+  <h2 class="subhead">Selected studies</h2>
+  {work.map(([year,name,summary,id])=><a class="entry" href={url('/projects/'+id+'/')}>
+    <small>{year}</small><div><h2>{name}</h2><p>{summary}</p></div><span>↗</span>
+  </a>)}
+  <a class="readout" href={url('/projects/')}>All engineering projects →</a>
+ </div>
+</Base>

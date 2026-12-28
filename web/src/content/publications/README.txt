@@ -1,0 +1,1 @@
+Add a markdown file for each authored publication. Use frontmatter fields title, authors, year (number), venue, status (Published or Preprint), pdf (full URL). Optional fields include doi (full URL), code (full URL), project (slug), bibtex (string). Only set visible to true when cleared for public display. Never put confidential drafts in this folder.

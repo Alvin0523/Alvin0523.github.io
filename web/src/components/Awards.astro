@@ -1,0 +1,77 @@
+---
+import {featuredAwards,otherAwards} from '../lib/awards'
+import {url} from '../lib/url'
+import Trophy from '@lucide/astro/icons/trophy'
+import Medal from '@lucide/astro/icons/medal'
+import Chevron from '@lucide/astro/icons/chevron-down'
+const {compact=false}=Astro.props
+---
+<div class="winners">
+  {featuredAwards.map(a=>
+    <details class="prize" data-tone={a.tone}>
+      <summary>
+        <span class="art">
+          <svg viewBox="0 0 340 135" preserveAspectRatio="none" aria-hidden="true">
+            {Array.from({length:17},(_,i)=><path d={`M-10 ${28+i*8} C 140 ${160+i*4} 240 ${-30+i*10} 355 ${37+i*7}`} stroke="currentColor" fill="none" opacity=".21"/>)}
+          </svg>
+          <img loading="lazy" width="902" height="540" alt="" src={url('/models/'+a.model+'.png')}/>
+          <span class="year">{a.year}</span>
+        </span>
+        <span class="caption"><Trophy size={24}/><span><strong>{a.result}</strong>{a.title}</span><Chevron size={18}/></span>
+      </summary>
+      <p>{a.detail} <a href={url(a.link)}>{a.action} ↗</a></p>
+    </details>)}
+</div>
+{!compact && <div class="others">
+  {otherAwards.map(a=>{
+    const row=<><small>{a.year}</small><Medal size={20}/><span>{a.title}</span><strong>{a.result}</strong>{a.detail&&<Chevron size={16}/>}</>
+    return a.detail ? <details class="prize" data-tone={a.tone}>
+      <summary>{row}</summary>
+      <p>{a.detail} {a.link&&<a href={url(a.link)}>{a.action} ↗</a>}</p>
+    </details> : <div class="prize" data-tone={a.tone}>{row}</div>
+  })}
+</div>}
+<style>
+ .winners{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+ .winners details{border:1px solid var(--edge);border-radius:18px;overflow:hidden}
+ summary{list-style:none;cursor:pointer}
+ summary::-webkit-details-marker{display:none}
+ summary:focus-visible{outline-offset:-4px}
+ .art{position:relative;display:grid;height:clamp(128px,13vw,162px);place-items:center;isolation:isolate;background:linear-gradient(155deg,var(--tint),var(--edge));color:var(--tone);overflow:hidden}
+ .art svg,.art img{position:absolute;width:100%;height:100%;object-fit:contain}
+ .art img{filter:drop-shadow(0 8px 6px #14265725);transition:transform .35s}
+ summary:hover img,details[open] img{transform:translateY(-4px) scale(1.06)}
+ .year{position:absolute;top:12px;left:14px;font:600 12px ui-monospace,monospace}
+ .caption{display:flex;align-items:center;gap:13px;padding:18px;font-size:14px;font-weight:530}
+ .caption strong{display:block;font-size:clamp(21px,2vw,26px);letter-spacing:-.045em;line-height:1.25;margin-bottom:3px}
+ .caption strong,.prize :global(svg),a,.others strong{color:var(--tone)}
+ .prize :global(svg){flex:none}
+ summary :global(svg:last-child){margin-left:auto;transition:transform .2s}
+ details[open] summary :global(svg:last-child){transform:rotate(180deg)}
+ p{font-size:14px;color:var(--muted);line-height:1.6;padding:0 20px 20px}
+ a{display:block;margin-top:8px;font-weight:650}
+ a:hover{text-decoration:underline}
+ .others{margin-top:22px}
+ .others .prize+.prize{border-top:1px solid var(--line)}
+ .others summary,.others div.prize{display:grid;grid-template-columns:62px 24px 1fr auto 22px;align-items:center;gap:12px;padding:14px 8px;font-size:15px;font-weight:610}
+ .others small{font:500 13px ui-monospace,monospace;color:var(--muted)}
+ .others strong{background:var(--tint);font-size:12px;padding:4px 9px;border-radius:7px;white-space:nowrap}
+ .others p{padding-left:118px;max-width:80ch}
+ .others summary:hover span{color:var(--tone)}
+ @media(max-width:870px){.winners{gap:10px}.caption{font-size:12px;gap:7px;padding:13px}.caption :global(svg:first-child){display:none}}
+ @media(max-width:690px){
+ .winners{grid-template-columns:1fr}
+ .winners summary{display:grid;grid-template-columns:32% 1fr;gap:0}
+ .art{height:100%;min-height:102px}
+ .art img{top:10%;height:90%;width:115%;max-width:none}
+ .year{top:8px;left:10px;font-size:10px}
+ .caption{font-size:13px;padding:13px;gap:3px}
+ .caption strong{font-size:20px}
+ .winners p{padding:14px}
+ .others summary,.others div.prize{grid-template-columns:1fr auto 15px;padding:12px 0;gap:4px 6px;font-size:14px}
+ .others small{grid-column:1/-1;font-size:11px}
+ .others .prize :global(svg:first-of-type){display:none}
+ .others p{padding-left:0}
+ .others strong{font-size:11px}
+ }
+</style>

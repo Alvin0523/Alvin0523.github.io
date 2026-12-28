@@ -11,4 +11,4 @@ github: https://github.com/zhangone-smile/UAV-Trajectory-Tracking-VIO-Evaluation
 
 - **EKF trajectory tracking** on 5 flight paths (circle, cosine, donut, figure-eight variants), evaluated against motion capture with `evo` (APE/RPE).
 - Compared **VINS-Fusion** and visual-EKF odometry drift on a figure-eight flight.
-- ROS 1 Noetic on a Jetson-based quadrotor.
+- ROS 1 Noetic on a Jetson-based quadrotor with an Intel RealSense D455 stereo camera and an IMU.

@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro'
+import TechStack from '../components/TechStack.astro'
+import Timeline from '../components/Timeline.astro'
+
+import Campus from '../components/Campus.astro'
+import Awards from '../components/Awards.astro'
+import Pin from '@lucide/astro/icons/map-pin'
+import Users from '@lucide/astro/icons/users'
+import Film from '@lucide/astro/icons/film'
+import Talk from '@lucide/astro/icons/presentation'
+import Code from '@lucide/astro/icons/code-xml'
+import Ball from '@lucide/astro/icons/volleyball'
+import Sport from '@lucide/astro/icons/biceps-flexed'
+import {site} from '../site'
+import {url} from '../lib/url'
+
+const activities=[
+  [Users,'NTU Mecatron','I taught computer vision and ROS 2 to more than 150 students.','ocean'],
+  [Film,'HKUST AI Film Festival','My PiPER arm moved balls between slots for over eight hours at the festival.','iris'],
+  [Talk,'NTU Student Ambassador','I represented the engineering college at open houses and taught BIM Scholars to code.','sunset'],
+  [Code,'Tech for Good Hackathon','I prepared a LangChain workshop for around 40 participants in 2026.','blue'],
+  [Ball,'NTU Sports Club','I helped organise Sports Orientation for incoming students in 2023–24.','gold'],
+  [Sport,'Outside the lab','I practise calisthenics and spent my first year on the varsity taekwondo team.','ocean'],
+] as const
+---
+<Base title="About" description="Meet Wong Wei Ming, a Computer Engineering student at NTU Singapore working on underwater perception, robot learning and manipulation.">
+  <div class="bio-page">
+    <section class="opening">
+
+      <div class="intro">
+        <p class="where"><Pin size={15}/> Singapore &nbsp; / &nbsp; NTU ’27</p>
+        <h1>Wong <em>Wei Ming</em><span>.</span></h1>
+        <p class="lead">I’ve built <a href="#mecatron">underwater vision</a> systems and a <a href={url('/projects/scout-piper-mobile-manipulator/')}>tabletop pick-and-place demo</a>.</p>
+        <p>I’m a final-year Computer Engineering student at NTU. At the <a href="#htx-2026">Home Team Science and Technology Agency (HTX)</a>, I evaluate robot policies in NVIDIA Isaac Lab.</p>
+        <div class="actions-about">
+          <a href={'mailto:'+site.email}>Get in touch ↗</a>
+          <a href={url('/Wei-Ming-CV.pdf')} download>Download CV ↓</a>
+        </div>
+      </div>
+      <figure><div class="photos"><img src={url('/profile_photo.jpg')} alt="Wong Wei Ming" style="object-position:50% 12%"/></div></figure>
+    </section>
+
+    <nav class="jump" aria-label="About sections">
+      <a href="#experience"><span class="long">Experience</span><span class="short">Work</span></a>
+      <a href="#education">Education</a>
+      <a href="#awards">Awards</a>
+      <a href="#tech-stack"><span class="long">Tech stack</span><span class="short">Stack</span></a>
+      <a href="#community"><span class="long">Beyond work</span><span class="short">More</span></a>
+    </nav>
+    <section class="band" id="experience">
+      <div class="section-heading"><h2>Experience<span>.</span></h2><a href={url('/Wei-Ming-CV.pdf')}>View résumé ↗</a></div>
+      <Timeline/>
+    </section>
+    <section class="band" id="education">
+      <h2>Education<span>.</span></h2>
+      <div class="schools">
+        <article data-tone="sunset">
+          <Campus ntu/>
+          <small>Aug 2023 – May 2027</small>
+          <h3>Nanyang Technological University</h3>
+          <p>BEng (Hons) in Computer Engineering<br/>Second Major in Data Analytics</p>
+          <span><Pin size={14}/> Singapore</span>
+        </article>
+        <article data-tone="ocean">
+          <Campus/>
+          <small>Jan – May 2026</small>
+          <h3>Hong Kong University of Science and Technology</h3>
+          <p>Exchange semester<br/>Embedded AI, vision and aerial robotics</p>
+          <span><Pin size={14}/> Hong Kong</span>
+        </article>
+      </div>
+    </section>
+    <section class="band" id="awards">
+      <h2>Awards &amp; achievements<span>.</span></h2>
+      <Awards/>
+    </section>
+    <TechStack/>
+    <section class="band" id="community">
+      <h2>Beyond work<span>.</span></h2>
+      <ul>
+        {activities.map(([Icon,title,body,tone])=><li data-tone={tone}>
+          <Icon size={22}/><h3>{title}</h3><p>{body}</p>
+        </li>)}
+      </ul>
+      <div class="social">
+        <a href={'mailto:'+site.email}>{site.email}</a>
+        <a href={site.links.github}>GitHub ↗</a>
+        <a href={site.links.linkedin}>LinkedIn ↗</a>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.jump a')]
+  const sections = links.map(a=>document.querySelector(a.hash)!)
+  function markSection(){
+    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight-2
+    let index = -1
+    sections.forEach((section,i)=>{if(section.getBoundingClientRect().top <= 120) index=i})
+    if(atEnd){
+      // A short final section can share the same scroll position as its neighbour.
+      const selected = links.findIndex(a=>a.hash===location.hash)
+      index = selected>=index && selected>=0 ? selected : sections.length-1
+    }
+    links.forEach((link,i)=>{
+      if(i===index) link.setAttribute('aria-current','location')
+      else link.removeAttribute('aria-current')
+    })
+  }
+  markSection()
+  window.addEventListener('hashchange',markSection)
+  window.addEventListener('scroll',markSection,{passive:true})
+  window.addEventListener('resize',markSection)
+</script>
+
+<style>
+ .opening{position:relative;display:grid;align-items:center;grid-template-columns:53% 32%;gap:9%;padding:var(--page-start) 0 66px;isolation:isolate}
+ .backdrop{position:absolute;inset:0 -20px;z-index:-1;overflow:clip}
+ @media(min-width:1153px){.backdrop{mask-image:linear-gradient(to left,transparent,black 9%)}}
+ .where,.schools span{display:flex;align-items:center;gap:6px}
+ .where{font:650 12px ui-monospace,monospace;text-transform:uppercase;color:var(--ocean);letter-spacing:.07em}
+ h1{font-size:var(--page-title-size);font-weight:560;margin:18px 0;letter-spacing:-.065em}
+ h1 em{font:italic 1.07em var(--serif);letter-spacing:-.056em;white-space:nowrap}
+ h1 span,#education h2 span,.lead a+a{color:var(--sunset)}
+ .intro>p:not(.where){font-size:17px;max-width:45ch;line-height:1.55;color:var(--muted)}
+ .intro>.lead:not(.where){font-weight:630;color:var(--ink);text-wrap:balance;letter-spacing:-.035em;font-size:clamp(23px,2.4vw,32px);line-height:1.24;max-width:26ch;margin:0 0 16px}
+ .lead a,#experience h2 span{color:var(--ocean)}
+ .intro>p a:hover,.actions-about a:hover,.section-heading a:hover,.social a:hover{text-decoration:underline}
+ .actions-about,.social{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;font-weight:620;font-size:14px;margin-top:26px}
+ .actions-about a:first-child{background:var(--link);color:var(--paper);padding:12px 17px;border-radius:10px}
+ .actions-about a:first-child:hover{background:var(--ink);text-decoration:none}
+ figure{background:var(--paper);padding:10px;box-shadow:0 14px 35px #0935431a,0 1px 5px #0b223015;border:1px solid var(--line);border-radius:var(--curve);width:100%;max-width:340px;justify-self:center}
+ .photos{position:relative;overflow:hidden;aspect-ratio:1/1.08;border-radius:9px}
+ .photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+ .photos img[aria-hidden=true]{opacity:0}
+ figcaption,.controls:not([hidden]){display:flex;align-items:center;gap:4px}
+ figcaption{padding:9px 4px 0;justify-content:space-between;font-size:12px;font-weight:570}
+ b{margin-right:8px;color:var(--ocean);font:600 11px ui-monospace,monospace;white-space:nowrap}
+ button{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;cursor:pointer;font-size:17px}
+ button:hover{color:var(--ocean);border-color:var(--ocean)}
+ .short{display:none}
+ .jump{position:sticky;top:0;z-index:3;display:flex;gap:clamp(16px,3.7vw,48px);border-block:1px solid var(--line);background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(14px);overflow:auto;scrollbar-width:none}
+ .jump a{padding:15px 0;white-space:nowrap;font-size:14px;font-weight:610;color:var(--muted)}
+ .jump a[aria-current],.jump a:hover{color:var(--ocean);box-shadow:inset 0 -2px var(--ocean)}
+ .band{padding:52px 0 56px;scroll-margin-top:52px}
+ .band+.band,#community{border-top:1px solid var(--line)}
+ .section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+ .section-heading a,.social a{font-size:14px;font-weight:620;color:var(--link)}
+ h2{font-size:clamp(32px,3.5vw,46px);letter-spacing:-.055em;margin-bottom:28px}
+ .section-heading h2{margin:0}
+ #awards h2 span{color:var(--gold)}
+ #community h2 span{color:var(--iris)}
+ .schools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ article{padding:28px 28px 24px;background:linear-gradient(125deg,var(--tint),color-mix(in srgb,var(--tint) 48%,var(--paper)));border:1px solid var(--edge);border-radius:19px;position:relative;isolation:isolate;overflow:hidden}
+ article :global(.campus){z-index:-1;max-width:266px}
+ article small{font-size:13px;color:var(--tone);font-weight:620}
+ article h3{font-size:clamp(20px,2vw,25px);line-height:1.16;max-width:24ch;margin:12px 0;font-weight:720}
+ article p,li p{font-size:15px;line-height:1.55;color:var(--muted)}
+ article span{margin-top:55px;color:var(--tone);font-weight:620;font-size:13px}
+ ul{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 44px}
+ li{display:grid;grid-template-columns:24px 1fr;align-content:start;gap:6px 12px}
+ li :global(svg){color:var(--tone)}
+ li h3{font-size:17px;font-weight:670;line-height:1.3;letter-spacing:-.026em}
+ li p{grid-column:2;font-size:14px}
+ .social{margin-top:44px}
+ @media(max-width:970px){
+  .opening{grid-template-columns:54% 37%;gap:6%}
+  .intro>p:not(.where){font-size:16px}
+  .schools{gap:14px}
+  article{padding:20px}
+  article p{font-size:14px}
+  article span{margin-top:72px}
+  ul{grid-template-columns:1fr 1fr}
+  b{display:block}
+ }
+ @media(max-width:690px){
+  .opening{display:flex;flex-direction:column;align-items:stretch;gap:32px;padding:var(--page-start) 0 40px}
+  figure{width:min(71%,285px);align-self:center;padding:7px}
+  .actions-about{gap:16px;margin-top:20px}
+  .opening h1{font-size:clamp(37px,10.7vw,48px);margin:14px 0}
+  .actions-about a{font-size:13px}
+  .jump{gap:8px;justify-content:space-between}
+  .jump a{font-size:12px}
+  .band{padding:32px 0}
+  .section-heading a{font-size:12px}
+  .schools,ul{grid-template-columns:1fr}
+  ul{gap:22px}
+  article span{margin-top:58px}
+  article :global(.campus){max-width:215px}
+  article h3{margin:8px 0}
+  h2{margin-bottom:21px}
+ }
+ @media(max-width:490px){.long{display:none}.short{display:inline}}
+ @media(max-width:360px){.jump a{font-size:11px}.section-heading h2{font-size:28px}}
+</style>

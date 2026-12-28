@@ -1,0 +1,42 @@
+---
+import {url} from '../lib/url'
+import ProjectThumb from './ProjectThumb.astro'
+import ArrowRight from '@lucide/astro/icons/arrow-right'
+const experiments=[
+ ['vlash-piper','Manipulation','Inside a π0.5 policy','Compare two ball-sorting trials and step through PiPER’s camera feeds.','iris'],
+ ['mdp-ackermann-car','Navigation','Plan an inspection route','Turn an image card and see how the car changes its visiting order.','blue'],
+ ['underwater-da3','Perception','See depth underwater','Slide between the original model and our fine-tuned predictions.','ocean']
+]
+---
+<section class="featured" aria-labelledby="experiments-title">
+ <div class="heading">
+  <h2 id="experiments-title">Selected experiments<span>.</span></h2>
+  <a href={url('/projects/')}>All projects <ArrowRight size={17}/></a>
+ </div>
+ <div class="examples">
+  {experiments.map(([id,field,title,text,tone])=>
+   <a href={url('/projects/'+id+'/#demo')} data-tone={tone}>
+    <ProjectThumb id={id}/>
+    <span class="field">{field}</span>
+    <h3>{title} <ArrowRight size={18}/></h3>
+    <p>{text}</p>
+   </a>)}
+ </div>
+</section>
+<style>
+ .featured{padding:38px 0 52px;border-top:1px solid var(--line)}
+ .heading,.heading a,h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .heading{margin-bottom:26px;flex-wrap:wrap;gap:14px}
+ h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.055em}
+ .heading a,h2 span{color:var(--blue)}
+ .heading a{font-size:14px;font-weight:600}
+ .examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+ .examples :global(.thumb){aspect-ratio:1.68}
+ .field{display:block;font-size:12px;letter-spacing:.06em;color:var(--tone);font-weight:650;margin:16px 0 7px}
+ h3{font-size:clamp(19px,1.7vw,23px);font-weight:675;letter-spacing:-.035em}
+ p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:9px}
+ a:hover h3{color:var(--tone)}
+ h3 :global(svg){flex:none;color:var(--tone)}
+ @media(prefers-reduced-motion:no-preference){h3 :global(svg){transition:transform .2s}a:hover h3 :global(svg){transform:translateX(4px)}}
+ @media(max-width:690px){.examples{grid-template-columns:1fr;gap:28px}.featured{padding:26px 0 38px}}
+</style>

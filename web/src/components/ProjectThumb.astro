@@ -1,0 +1,98 @@
+---
+import {url} from '../lib/url'
+import flight from '../../public/lab/curved_eight.json'
+const {id}=Astro.props
+const images:Record<string,string>={
+ 'htx-isaac-lab':'models/g1.png',
+ 'htx-ground-autonomy':'scene/ground.webp',
+ 'mecatron-fleet':'scene/fleet.webp',
+ 'map-informed-vla':'projects/map.png',
+ 'vlash-piper':'projects/vlash.jpg',
+ 'mdp-ackermann-car':'projects/mdp.jpg',
+ 'scout-piper-mobile-manipulator':'scene/scout.webp',
+ 'vlm-behavior-planning-auv':'models/kraken.png',
+ 'turtlebot3-frontier-exploration':'projects/map.png',
+ 'grconvnet-grasping':'projects/grasp.png'
+}
+const trace=(k:number)=>flight.map(r=>{
+ const x=r[k],y=r[k+1]-.45,z=r[k+2]-.6
+ return [200+91*(y*.866-x*.5),150-91*(z*.906+(y*.5+x*.866)*.423)].join(',')
+}).join(' ')
+---
+<div class="thumb" data-id={id} aria-hidden="true">
+ {images[id] && <img loading={id==='vlash-piper'||id==='mdp-ackermann-car'?'eager':'lazy'} src={url('/'+images[id])} alt=""/>}
+ {id==='vlash-piper' && <video src={url('/lab/demo.mp4')+'#t=8,12.8'} preload="none" playsinline muted></video>}
+ {id==='underwater-da3' && <div class="depth" style={{backgroundImage:'url('+url('/lab/qual_finetuned_0000.png')+')'}}><div></div></div>}
+ {id==='uav-vio-evaluation' && <svg viewBox="0 0 400 300">
+   <defs><pattern id="graph" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#adc8ec" opacity=".24"/></pattern></defs>
+   <rect width="400" height="300" fill="#14263f"/><rect width="400" height="300" fill="url(#graph)"/>
+   <polyline points={trace(1)} fill="none" stroke="#71c5ff" stroke-width="4"/>
+   <polyline points={trace(7)} fill="none" stroke="#ffbb61" stroke-width="3" stroke-dasharray="6 4"/>
+ </svg>}
+ {id==='llava-3d-scaling' && <svg viewBox="0 0 400 300">
+   <rect width="400" height="300" fill="#eae5ff"/>
+   {Array.from({length:14},(_,i)=><g transform={'translate(0 '+(70+i*11)+')'}>
+    {Array.from({length:13},(_,j)=><circle cx={42+j*11} r="3.5" fill="#7455db" opacity={.36+((i*7+j*5)%9)/14}/>)}
+    {i%2===0 && Array.from({length:5},(_,j)=><circle cx={250+j*25} r="7" fill="#533bb1"/>)}
+   </g>)}
+   <path d="M190 142h30m-10-10 10 10-10 10" fill="none" stroke="#5941aa" stroke-width="3"/>
+   <g font-size="16" font-weight="650" fill="#423081" text-anchor="middle"><text x="108" y="250">~3,096 tokens</text><text x="300" y="250">512 tokens</text></g>
+ </svg>}
+ {id==='mate-rov-brittle-stars' && <svg viewBox="0 0 400 300">
+  <defs><radialGradient id="water"><stop stop-color="#267279"/><stop offset="1" stop-color="#07343f"/></radialGradient>
+   <path id="starArm" d="M0 0Q-15-26 5-50T5-104" fill="none" stroke="#ffd59d" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 4"/>
+  </defs>
+  <rect width="400" height="300" fill="url(#water)"/>
+  {['translate(145 140)','translate(309 210) scale(.43)'].map(t=><g transform={t}>
+   {[0,72,144,216,288].map(a=><use href="#starArm" transform={'rotate('+a+')'}/>)}
+   <circle r="14" fill="#edb880"/><rect x="-112" y="-112" width="224" height="224" stroke="#5df3ca" stroke-width="2" fill="none"/>
+  </g>)}
+  <text x="33" y="278" font-family="monospace" font-size="13" fill="#8cf5dc">DETECTION ILLUSTRATION</text>
+ </svg>}
+</div>
+<style>
+.thumb{aspect-ratio:4/3;overflow:hidden;border-radius:var(--curve);background:linear-gradient(140deg,#f2f6fa,#d7e4f4);position:relative}
+.thumb>*{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.thumb>video{object-fit:contain;transition:opacity .22s}
+:global(a:hover) .thumb>img{transform:scale(1.04)}
+[data-id=htx-isaac-lab] img{object-fit:contain;padding:5%}
+[data-id=map-informed-vla] img{object-fit:contain;padding:9%;mix-blend-mode:multiply}
+[data-id=vlash-piper] img{object-position:50% 64%}
+[data-id=mdp-ackermann-car] img{object-position:50% 51%}
+[data-id=scout-piper-mobile-manipulator] img{object-fit:cover}
+[data-id=vlm-behavior-planning-auv] img{object-fit:contain;filter:drop-shadow(0 10px 7px #131b3633)}
+[data-id=vlm-behavior-planning-auv]{background:linear-gradient(145deg,#8bd5dd,#146397)}
+[data-id=vlm-behavior-planning-auv] img{scale:1.32}
+[data-id=turtlebot3-frontier-exploration] img{object-fit:contain;padding:8%;image-rendering:pixelated;mix-blend-mode:multiply}
+[data-id=grconvnet-grasping] img{object-position:right;scale:3.5;transform-origin:50% 75%;mix-blend-mode:multiply}
+.depth,.depth div{background-size:608% auto;background-position:0.62% 54%}
+.depth div{background-image:inherit;width:100%;height:100%;background-position:33.27% 54%;clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%);transition:clip-path .4s}
+:global(a:is(:hover,:focus-visible)) .depth div{clip-path:polygon(25% 0,100% 0,100% 100%,5% 100%)}
+video{position:absolute;inset:0;opacity:0;background:#0f1625}
+video.playing{opacity:1}
+</style>
+<script>
+ const preview = document.querySelector<HTMLVideoElement>('[data-id="vlash-piper"] video')
+ if (preview) {
+   const card = preview.closest('a')!
+   function reset(){
+     preview!.pause()
+     preview!.classList.remove('playing')
+   }
+   const play=()=>{
+     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+     preview.muted=true
+     preview.currentTime=8
+     preview.play().catch(reset)
+   }
+   preview.addEventListener('playing',()=>{if(!preview.paused)preview.classList.add('playing')})
+   preview.addEventListener('pause',()=>preview.classList.remove('playing'))
+   preview.addEventListener('ended',reset)
+   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()})
+   card.addEventListener('pointerleave',reset)
+   card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))play()})
+   card.addEventListener('blur',reset)
+   document.addEventListener('keydown',e=>{if(e.key==='Escape')reset()})
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()})
+ }
+</script>

@@ -1,46 +1,79 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import Section from '../components/Section.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { site } from '../site';
-import { url } from '../lib/url';
+import Base from '../layouts/Base.astro'
+import {url} from '../lib/url'
+import {chapters,featured,modelFile} from '../lib/chapters'
+import {site} from '../site'
+import {getCollection} from 'astro:content'
+import Arrow from '@lucide/astro/icons/arrow-up-right'
+import Down from '@lucide/astro/icons/arrow-down'
+import Back from '@lucide/astro/icons/arrow-left'
+import Next from '@lucide/astro/icons/arrow-right'
+import Mail from '@lucide/astro/icons/mail'
+import Play from '@lucide/astro/icons/play'
+import Pause from '@lucide/astro/icons/pause'
+import {siGithub} from 'simple-icons'
+import '../styles/field.css'
 
-const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
-  (a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
-);
+const oldHashes=['overview',...chapters.map(c=>c.id)]
+const projects=(await getCollection('projects')).sort((a,b)=>b.data.start.getTime()-a.data.start.getTime())
+const selection=projects.flatMap(({id})=>chapters.filter(c=>c.project===id && featured.has(c.model)).map(({model,name})=>({
+  model,name,href:url('/projects/'+id+'/'),poster:url('/scene/home-'+model+'.webp'),
+  src:url('/models/'+modelFile(model))
+})))
 ---
-
-<Base>
-  <section class="flex flex-col-reverse gap-8 pt-6 sm:flex-row sm:items-center">
-    <div class="flex-1">
-      <h1 class="text-3xl font-semibold tracking-tight">{site.name}</h1>
-      <p class="mt-2 text-zinc-500 dark:text-zinc-400">{site.tagline}</p>
-      <p class="mt-5 leading-relaxed">
-        I build robots that perceive, reason and act in the physical world. My work spans robot learning for
-        manipulation, vision-language-action policies on edge hardware, and perception for underwater and mobile
-        robots. I'm a final-year Computer Engineering student at NTU Singapore and was an exchange student at HKUST.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3 text-sm">
-        <a href={site.links.github} class="rounded-md bg-zinc-900 px-3 py-1.5 text-white no-underline hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300">GitHub</a>
-        <a href={site.links.linkedin} class="rounded-md border border-zinc-300 px-3 py-1.5 no-underline hover:border-accent dark:border-zinc-700">LinkedIn</a>
-        <a href={url(`/${site.resume.en}`)} class="rounded-md border border-zinc-300 px-3 py-1.5 no-underline hover:border-accent dark:border-zinc-700">Resume (PDF)</a>
-        <a href={`mailto:${site.email}`} class="rounded-md border border-zinc-300 px-3 py-1.5 no-underline hover:border-accent dark:border-zinc-700">Email</a>
+<Base title="Embodied AI and robotics">
+ <script is:inline define:vars={{oldHashes,viewer:url('/robots/')}}>
+  if(oldHashes.includes(location.hash.slice(1)))location.replace(viewer+location.search+location.hash)
+ </script>
+ <div id="welcome">
+  <section class="hello">
+    <img class="landscape" src={url('/scene/singapore.webp')} fetchpriority="high" alt=""/>
+    <div class="greeting">
+     <h1>Hi, I’m <em>Wei Ming.</em></h1>
+     <p>Computer Engineering at NTU Singapore.</p>
+     <p class="subject">I work on <span class="sr-only">embodied AI and robot learning.</span><strong aria-hidden="true">embodied AI</strong></p>
+    </div>
+    <a href="#bio" class="discover">About me <Down size={18}/></a>
+  </section>
+  <section id="bio" class="home-about">
+    <div>
+      <h2>About me<span>.</span></h2>
+      <p>I’m <strong>Wong Wei Ming</strong>, a final-year Computer Engineering student at <a href={url('/about/#education')}>NTU Singapore</a>.</p>
+      <p>I got my start building underwater robots with <a href={url('/projects/mecatron-fleet/')}>NTU Mecatron</a>. Now I study how robots use vision and language to decide what to do next. At <a href={url('/about/#experience')}>HTX</a>, I evaluate robot policies in simulation.</p>
+     <div class="contact-row">
+      <a href={url('/about/')}>More about me <Arrow size={17}/></a>
+      <a href={site.links.github} title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d={siGithub.path}/></svg></a>
+<a href={site.links.linkedin} title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <a href={'mailto:'+site.email} title="Email" aria-label="Email"><Mail stroke-width={1.8}/></a>
+     </div>
+    </div>
+    <img loading="lazy" src={url('/profile_photo.jpg')} alt="Wong Wei Ming" width="853" height="1280"/>
+  </section>
+  <section id="selected" aria-label="Selected work" aria-roledescription="carousel">
+    <div class="portrait" aria-hidden="true">
+      <div class="silhouette">
+       {selection.map(item=><img class="stand" src={item.poster} loading="lazy" alt=""/>)}
+      </div>
+      <canvas></canvas>
+    </div>
+    <div class="work-nav">
+      <h2>Selected work</h2>
+      <a href={url('/projects/')}>All projects <Arrow size={17}/></a>
+    </div>
+    <div class="work-stage" data-selection={JSON.stringify(selection)}>
+     <button class="side prev" aria-label="Previous robot"></button>
+     <a class="active-robot" aria-label={selection[0].name} href={selection[0].href}></a>
+     <button class="side next" aria-label="Next robot"></button>
+    </div>
+    <div class="work-caption">
+      <a class="project-title" href={selection[0].href}><span>{selection[0].name}</span> <Arrow/></a>
+      <div class="playback">
+       <button class="prev" aria-label="Previous project"><Back size={19}/></button>
+       <button class="pause" aria-label="Pause rotation"><Pause size={15}/><Play size={15}/></button>
+       <button class="next" aria-label="Next project"><Next size={19}/></button>
       </div>
     </div>
-    <img
-      src={url('/profile_photo.jpg')}
-      alt={`Portrait of ${site.name}`}
-      width="144"
-      height="144"
-      class="size-36 rounded-full object-cover ring-1 ring-zinc-200 dark:ring-zinc-800"
-    />
   </section>
-
-  <Section title="Selected projects">
-    <div class="grid gap-4">
-      {featured.map((project) => <ProjectCard project={project} />)}
-    </div>
-    <a href={url('/projects/')} class="mt-5 inline-block text-sm text-accent dark:text-accent-dark">All projects →</a>
-  </Section>
+ </div>
+ <script>import '../lib/field.js'</script>
 </Base>

@@ -1,0 +1,64 @@
+Robot model sources and adaptations. Check individual licenses before reuse.
+
+Kraken AUV, NTU Mecatron UnityMDS, Kraken_final.fbx
+The current portfolio mesh and renders are shared with permission from NTU Mecatron. This model illustrates the team's underwater platform. Its use in the DA3 benchmark has not been established. No top-level license found.
+
+PiPER, AgileX Robotics, piper_description.urdf and its STL meshes
+https://github.com/agilexrobotics/piper_ros/tree/ac41fcbcdda598f01b51cf6175ed9a24d0dacadc/src/piper_description
+MIT notice included in Piper-LICENSE.txt.
+
+MDP car, WHEELTEC-derived chassis, task 2 configuration
+https://github.com/Alvin0523/mdp_ros/tree/222086038228cb4f7719448188ea99487516a433/src/mdp_description
+https://github.com/Alvin0523/mdp/tree/e23e2b4691a88c431f0f8c3815ec4dfb27c5f3fa/hardware
+Task 2 reference: docs/images/car-task2.jpg. The four camera stand STLs and f1-halo.stl are aligned approximately to the URDF. Sensor supports, electronics, wiring and colours are illustrative. The description package lists its license as TODO.
+
+The three models above were converted to binary glTF with Blender and gltfpack. Geometry simplified for the browser. Display materials and interactive poses are illustrative.
+
+Unitree G1, g1_29dof_with_hand_rev_1_0.urdf and visual meshes
+https://github.com/unitreerobotics/unitree_ros/tree/be7cab11443e37044c0b548a1073b0012f411133/robots/g1_description
+See Unitree-LICENSE.txt. g1.zip contains the original URDF, 49 visual STL files and license. No extra visor. Homepage gestures are illustrative, and the inspector uses the zero pose. No HTX assets or policy data.
+
+Scout Mini base and wheels, scout_ros2
+https://github.com/Alvin0523/scout_ros2/tree/c3e65ae74e7a5e358c5a7bd0c22c867cf179da7c
+See Scout-LICENSE.txt. The PiPER mounting position and raised support are approximate.
+
+Optional camera reference
+Luxonis OAK-D Pro W, original STL with display materials for glass, lenses and casing.
+https://github.com/luxonis/depthai-ros/blob/303255b4d613cfac767aeeb23c6f86dc278bfc84/depthai_descriptions/urdf/models/OAK-D-PRO-W.stl
+NVIDIA OAK-D W mount, STEP tessellated in millimetres with CadQuery.
+https://github.com/NVlabs/GR00T-WholeBodyControl/tree/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/hardware/camera_mount
+Both repositories' license notices are included in oak.zip. Check mount redistribution rights before publication.
+The reference assembly is offset for visibility outside the stock sensor cover. Mechanical compatibility with the Pro W and physical camera pose are unverified. No private calibration data.
+
+Homepage illustration
+The AI-generated Singapore skyline is an illustration, not a photograph of a test site.
+
+TurtleBot3 Waffle and Burger, converted from the ROBOTIS descriptions and meshes
+https://github.com/ROBOTIS-GIT/turtlebot3/tree/0def6a8d61f169a5727846a6aa7d79ebf4406b0a/turtlebot3_description
+See tb-LICENSE.txt. The Burger omits the LDS and adds an illustrative Jetson and camera mount. The base STL is a simplified assembly. Electronics inside the deck are not individually modelled.
+
+RealSense camera
+https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes/d435.dae
+See rs-LICENSE.txt. D435 housing with an illustrative face and brackets. The PiPER wrist attachment is a visual reference, not a calibrated sensor transform. The standalone arm uses an illustrative tabletop.
+
+AIRBOT Play
+https://github.com/Alvin0523/grconvnet/tree/478652e0a8256cc975f8b192dfb8857c505d78cf/DISCOVERSE/models/mjcf/airbot_play/airbot_play.xml
+https://github.com/DISCOVER-Robotics/DISCOVERSE/tree/00209cc6a35d8ac019bddf18163abefeca0157b3/models/meshes/airbot_play
+Project MJCF transforms with DISCOVERSE OBJ visuals. See disc-LICENSE.txt. The grasp is an illustrative animation, not a GR-ConvNet prediction.
+
+NTU Mecatron fleet
+https://github.com/NTU-Mecatron/mecatron_site/tree/a38e1ba1ae12ce3a72164270bd2e53ddd3ac8f8b/public
+Lucy, Kevin, Poseidon and Phoenix use web-optimised versions of the team's smalloutput GLBs. The fleet composition, relative scales, shading, hover motion and lighting are illustrative. Confirm permissions before public distribution.
+
+HKUST ELEC5660 OmniNxt
+https://github.com/HKUST-Aerial-Robotics/HKUST-ELEC5660-Introduction-to-Aerial-Robotics/tree/18b04a789aaeb14d78d60c36b71258eaa18ff859/lab/simulator/sim_server/assets/omninxt
+Converted omninxt.usd visual meshes and rotor transforms to STL and a display URDF in omninxt.zip. The archive includes the upstream license. The rotor animation is illustrative. The simulator airframe does not document the physical flight rig.
+
+HTX ground vehicles
+https://github.com/waveshareteam/ugv_ws/tree/2680d2d543b35f26f304874c3f6c0d68af11d2e2/src/ugv_main/ugv_description
+Reference chassis only. The HTX chassis revision is unconfirmed. Waveshare UGV Beast URDF adapted by tools/waveshare.py, with stock sensors removed, paths and finishes changed and five original base and wheel STL files preserved. See Waveshare-LICENSE.txt (Apache-2.0). The added moving tread pads, Jetson, Pixhawk and mounts are illustrative. The RealSense visual is credited above.
+
+The nine featured robot posters and the Lucy award image are rendered from the viewer models.
+
+Homepage display assets
+g1-display.zip uses the Unitree description and decimated STL files from g1.zip (Meshoptimizer). The homepage renderer adds an illustrative dark housing at the empty mid360_link. This insert and the surface finishes are visual approximations. The inspector retains the original description. The home-*.webp images are still renders of the same models for browsers without WebGL.

@@ -17,14 +17,14 @@ const achievements = [
 ---
 
 <Base title="CV" description="Experience, education and achievements.">
-  <div class="flex flex-wrap items-baseline justify-between gap-4 pt-6">
-    <h1 class="text-2xl font-semibold tracking-tight">Curriculum Vitae</h1>
+  <div class="cv-title flex flex-wrap items-baseline justify-between gap-4 pt-6">
+    <div><h1 class="text-2xl font-semibold tracking-tight">Wong Wei Ming<span class="hidden print:inline"> · Robotics &amp; Embodied AI</span></h1><p class="print:hidden">Robotics &amp; Embodied AI</p></div>
     <div class="flex gap-3 text-sm">
-      <a href={url(`/${site.resume.en}`)} class="text-accent dark:text-accent-dark">PDF (English)</a>
-      <a href={url(`/${site.resume.zh}`)} class="text-accent dark:text-accent-dark">PDF (中文)</a>
+      <a href={url("/Wei-Ming-CV.pdf")} target="_blank" rel="noopener">Open PDF ↗</a><a href={url("/Wei-Ming-CV.pdf")} download class="font-semibold">Download CV ↓</a>
     </div>
   </div>
 
+  <p class="cv-links mt-4"><a href={"mailto:"+site.email}>{site.email}</a> · <a href={site.links.github}>GitHub</a> · <a href={site.links.linkedin}>LinkedIn</a></p>
   <Section title="Experience">
     <Experience />
   </Section>
@@ -64,5 +64,22 @@ const achievements = [
         ))
       }
     </ul>
+    <a class="mt-4 inline-block text-sm font-semibold print:hidden" href={url('/about/#awards')}>All awards and achievements →</a>
   </Section>
 </Base>
+<style>
+ @media screen{
+   h1{font-size:var(--article-title);font-weight:620;letter-spacing:-.06em}
+   .cv-title{align-items:center;padding-top:var(--page-start)}
+   .cv-title p{color:var(--muted);font-size:20px;margin-top:8px}
+   .cv-title a{background:var(--link);color:var(--paper);padding:12px 18px;border-radius:9px}
+   .cv-title a:hover{background:var(--ink)}
+   :global(main:has(.cv-title) :is(span.text-zinc-500,p.text-zinc-500,p.text-zinc-600)){color:var(--muted)}
+   .cv-links{font-size:15px;color:var(--link);font-weight:560}
+   .cv-links a:hover{text-decoration:underline}
+   :global(main:has(.cv-title) section){border-top:1px solid var(--line);padding-top:24px;margin-top:38px}
+   :global(main:has(.cv-title) section h2){font-size:25px;text-transform:none;letter-spacing:-.04em;font-weight:720;color:var(--ink)}
+   :global(main:has(.cv-title) section h3){font-size:17px;font-weight:650;letter-spacing:-.02em}
+   :global(main:has(.cv-title) .prose){font-size:15px}
+ }
+</style>

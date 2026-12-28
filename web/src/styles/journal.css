@@ -1,0 +1,22 @@
+.journal{margin:0 auto;padding:0 0 34px;letter-spacing:-.02em}
+.journal small,.journal .opening-line{display:block;color:var(--link);text-transform:uppercase;font:12px/1.5 var(--mono);letter-spacing:.06em}
+.journal .focus-study{display:grid;grid-template-columns:1.42fr 1fr;gap:5%;padding:4%;align-items:center;border-radius:var(--curve);border:1px solid var(--line);background:linear-gradient(122deg,var(--wash) 45%,color-mix(in srgb,var(--gold) 7%,var(--paper)))}
+.focus-study h2{font-size:clamp(26px,3.1vw,40px);letter-spacing:-.045em;font-weight:610;margin:20px 0 13px;line-height:1.1}
+.focus-study svg,.journal .readout,.journal .entry nav{color:var(--link)}
+.journal .readout,.focus-study span{display:inline-block;margin-top:26px;font-size:16px;font-weight:600}
+.journal .subhead{font-weight:630;font-size:clamp(28px,3vw,38px);letter-spacing:-.055em;margin:68px 0 28px}
+.journal .entry{display:grid;grid-template-columns:17% 1fr auto;gap:3%;align-items:baseline;border-top:1px solid var(--line);padding:32px 0}
+.journal .entry h2{font-size:clamp(22px,2.35vw,32px);line-height:1.22;font-weight:600}
+.journal .entry small,.focus-study small{color:var(--sunset);font-weight:600}
+.journal .entry span{font-size:22px;color:var(--link);transition:transform .25s}
+.journal .entry:hover span{transform:translateX(3px)}
+.journal .focus-study:hover{border-color:var(--link)}
+.journal .focus-study span{color:var(--link)}
+.journal .entry p,.focus-study p{color:var(--muted);line-height:1.6;margin-top:9px;max-width:62ch}
+.journal .entry nav{display:flex;gap:16px;margin:12px 0}
+.journal a:hover h2,.journal a:hover span{color:var(--link)}
+.reading{max-width:790px;padding-top:var(--page-start)}
+.reading h1{font-size:var(--article-title);margin:24px 0 30px;letter-spacing:-.055em;font-weight:620;line-height:1.09}
+.reading a:hover{text-decoration:underline}.reading p{font-size:clamp(17px,1.5vw,21px);line-height:1.7;letter-spacing:-.016em;margin:22px 0}
+.reading h2{font-size:28px;font-weight:600;margin-top:40px}
+@media(max-width:660px){.journal .entry{grid-template-columns:1fr auto}.entry small{grid-column:1/-1;margin-bottom:10px}.journal .focus-study{display:flex;flex-direction:column-reverse;padding:7%}.focus-study svg{max-width:75%;margin-bottom:24px}}

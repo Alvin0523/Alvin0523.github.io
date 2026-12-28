@@ -1,0 +1,43 @@
+Demo media, datasets and simulation notes. Check third-party media permissions before reuse.
+
+Depth and perception
+https://github.com/Alvin0523/Depth-Anything-3-Underwater-Refinement/tree/e7c87f5c5e71304b03b2322f753cb6adce6fb658/media
+Original qualitative figures 0000 and 0005, shown through CSS viewports. The localisation screenshot is an annotated simulation frame, independent of the Kraken model.
+
+PiPER
+https://github.com/Alvin0523/vlash-piper/tree/35468b406954f2aa1075766b66a2e0dfff8da7c5/media/demo.mp4
+https://huggingface.co/datasets/Frieddeli/vlash/tree/e56c244b8add3de04aa51bbdbade4623a5960462/test8/data/chunk-000
+https://github.com/Alvin0523/lerobot_piper/blob/b01d5c0013dfa6b2c8b3f7f2cdc82e5bb3e4f5c0/src/lerobot/robots/piper_follower/piper_follower.py
+Episode 33 observation.state ordered by frame_index, rounded to three decimals. The clip compares policy inference modes separately.
+HKUST AI Film Festival
+https://github.com/Alvin0523/agx_arm_ros/tree/3c05081f55730363ee2f32638413bc13238452fa/ai_film
+The tabletop replay follows the piper1 event configuration, its eight slot transfers and hover offsets. Joint interpolation, tray geometry, ball size, tool offset and timing are illustrative. The reconstruction returns to the first hover pose after the transfers. The physical routine returns home.
+
+Quadrotor video
+https://github.com/zhangone-smile/UAV-Trajectory-Tracking-VIO-Evaluation/tree/62e01f7bf4375c3981f16b473b0af8d6fd09e8f5/project2/videos/flight_video.mp4
+Original video stream without audio, with a still for reduced motion. The flight report identifies the stereo camera as a RealSense D455.
+
+Flight
+https://github.com/zhangone-smile/UAV-Trajectory-Tracking-VIO-Evaluation/tree/62e01f7bf4375c3981f16b473b0af8d6fd09e8f5/project1/bag
+400 time samples within /position_cmd. Positions from /vrpn_client_node/G3/pose, /ekf/cam_ekf_odom and /ekf/ekf_odom. No alignment or frame-offset correction. These are raw position differences, not benchmark APE.
+
+Task 2 checkpoint lookup
+https://github.com/Alvin0523/mdp_ros/blob/222086038228cb4f7719448188ea99487516a433/src/mdp_bringup/config/task2_routes.json.gz
+36 examples at 0.40 m offset. Centimetres relative to the course centreline. Heading and gear omitted.
+
+MDP video replays
+https://github.com/Alvin0523/mdp/tree/e23e2b4691a88c431f0f8c3815ec4dfb27c5f3fa/docs/images
+mdp-task1.mp4 and mdp-task2.mp4 are the team's real-task1.mp4 and real-task2.mp4 Foxglove clips. Competition scores come from the README, not the video durations.
+The Task 1 web simulation uses a separate lattice planner with forward and reverse arcs, a rectangular body, reduced padding and fixed 30 cm views. Task 2 uses the checkpoint data above and illustrative geometric approach, turn and return paths.
+
+PiPER observations
+https://huggingface.co/datasets/Frieddeli/vlash/tree/e56c244b8add3de04aa51bbdbade4623a5960462/test8/videos/chunk-000
+episode33.mp4 combines observation.images.up and observation.images.wrist episode_000033.mp4 with FFmpeg hstack and H.264 at 30 fps. Episode label from test8/meta/episodes.jsonl. 836 frames match episode33.json. trial.webp is a still from demo.mp4. The timing chart illustrates two scheduling strategies, not measured latency.
+https://github.com/Alvin0523/vlash/blob/f1d5b4dafd63bcbb44f584adcd30ca50b26a3eea/examples/inference/async_piper.yaml
+
+TurtleBot3 Waffle
+https://github.com/Alvin0523/turtle3_exploration/tree/dff87e2ab0fb3b1818eb00f181853d4cb8993c17
+Approximate grid based on the README comp.world diagram. Frontier selection adapted from scripts/explorer.py with simplified clearance, ray visibility and grid navigation.
+
+Scout Mini and HTX ground robots
+The mobile route, gesture and platform diagrams are illustrative. The festival replay uses the event configuration credited above.

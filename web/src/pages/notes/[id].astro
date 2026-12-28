@@ -1,0 +1,19 @@
+---
+import {getCollection,render} from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import {url} from '../../lib/url'
+import '../../styles/journal.css'
+export async function getStaticPaths(){
+ return (await getCollection('notes')).map(note=>({params:{id:note.id},props:{note}}))
+}
+const {note}=Astro.props
+const {Content}=await render(note)
+---
+<Base title={note.data.title} description={note.data.summary}>
+ <article class="journal reading">
+  <a class="opening-line" href={url('/notes/')}>← Notes / {note.data.category}</a>
+  <h1>{note.data.title}</h1>
+  <Content/>
+  {note.data.project&&<a class="readout" href={url('/projects/'+note.data.project+'/#demo')}>Explore the experiment ↗</a>}
+ </article>
+</Base>

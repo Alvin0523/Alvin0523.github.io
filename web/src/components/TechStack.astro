@@ -1,0 +1,79 @@
+---
+import Code from '@lucide/astro/icons/code-xml'
+import Route from '@lucide/astro/icons/route'
+import Vision from '@lucide/astro/icons/scan-eye'
+import Box from '@lucide/astro/icons/box'
+import Cpu from '@lucide/astro/icons/cpu'
+import Terminal from '@lucide/astro/icons/terminal'
+import Arrow from '@lucide/astro/icons/arrow-up-right'
+import {siC,siCplusplus,siPython,siOpenjdk,siPytorch,siHuggingface,siOpencv,siRoboflow,siRos,siNvidia,siRaspberrypi,siStmicroelectronics,siEspressif,siIntel,siGit,siGithub,siDocker,siUbuntu,siLinux,type SimpleIcon} from 'simple-icons'
+import Plane from '@lucide/astro/icons/plane'
+import Robot from '@lucide/astro/icons/robot-arm'
+import Network from '@lucide/astro/icons/network'
+import Chart from '@lucide/astro/icons/activity'
+import Book from '@lucide/astro/icons/book-open'
+import {url} from '../lib/url'
+const {compact=false} = Astro.props
+const logos:Record<string,SimpleIcon>={
+ GitHub:siGithub, CUDA:siNvidia, 'Isaac Sim':siNvidia, 'Isaac Lab':siNvidia, 'Isaac ROS':siNvidia,
+ Nvblox:siNvidia,LeRobot:siHuggingface,Trackio:siHuggingface,
+ Python:siPython, C:siC, 'C++':siCplusplus, Java:siOpenjdk, 'ROS 2':siRos,
+ PyTorch:siPytorch,'Hugging Face':siHuggingface,OpenCV:siOpencv,Roboflow:siRoboflow,
+ 'NVIDIA Jetson':siNvidia,'Intel RealSense':siIntel,'Raspberry Pi':siRaspberrypi,
+ STM32:siStmicroelectronics,ESP32:siEspressif,Git:siGit,Docker:siDocker,Ubuntu:siUbuntu,Linux:siLinux,
+}
+const symbols:Record<string,typeof Code>={ArduPilot:Plane,PX4:Plane,'MoveIt 2':Robot,rmw_zenoh:Network,Zensical:Book,Trackio:Chart}
+const groups = [
+ {icon:Route,tone:'ocean',title:'Robotics & autonomy',tools:['ROS 2','Nav2','MoveIt 2','Isaac ROS','Nvblox','PX4','ArduPilot','rmw_zenoh','SLAM Toolbox','VINS-Fusion'],project:'scout-piper-mobile-manipulator',example:'Replay the festival sequence'},
+ {icon:Vision,tone:'iris',title:'AI & computer vision',tools:['PyTorch','OpenCV','LeRobot','CUDA','Hugging Face','YOLO','Roboflow','LoRA'],project:'underwater-da3',example:'Compare depth predictions'},
+ {icon:Box,tone:'sunset',title:'Simulation & visualisation',tools:['Isaac Lab','MuJoCo','Gazebo','Isaac Sim','Genesis','Foxglove','Rerun','Trackio'],project:'grconvnet-grasping',example:'Explore grasp detection'},
+ {icon:Cpu,tone:'blue',title:'Hardware',tools:['NVIDIA Jetson','Intel RealSense','Pixhawk','STM32','ESP32','Raspberry Pi'],project:'vlash-piper',example:'See PiPER run on Jetson'},
+ {icon:Terminal,tone:'ocean',title:'Development tools',tools:['Docker','Linux','Git','Pixi','WSL','Zensical'],project:'mdp-ackermann-car',example:'Explore the MDP code'},
+ {icon:Code,tone:'gold',title:'Languages',tools:['Python','C++','C','Java'],project:'mate-rov-brittle-stars',example:'Detect brittle stars in Python'},
+]
+---
+<section class:list={{compact}} id="tech-stack" aria-labelledby="stack-title">
+  <div class="stack-heading"><h2 id="stack-title">Tech stack<span>.</span></h2>
+    {compact ? <a href={url('/about/#tech-stack')}>All {groups.flatMap(g=>g.tools).length} tools →</a> : <a href="https://github.com/Alvin0523">GitHub profile ↗</a>}
+  </div>
+  <div class="stack-grid">
+    {groups.map(({icon:Icon,title,tone,tools,example,project})=>(
+      <article data-tone={tone}>
+        <h3><Icon size={21} stroke-width={1.9} aria-hidden="true"/>{title}</h3>
+        <ul>{(compact ? tools.slice(0,3) : tools).map(tool=>{
+          const logo=logos[tool], Symbol=symbols[tool]??Icon
+          return <li>{logo?<svg class="brand-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill={'#'+logo.hex}><path d={logo.path}/></svg>:<Symbol size={14} aria-hidden="true"/>}{tool}</li>
+        })}</ul>
+        {!compact&&<a href={url('/projects/'+project+'/')}>{example} <Arrow size={15} aria-hidden="true"/></a>}
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+ #tech-stack{padding:52px 0 56px;scroll-margin-top:54px;border-top:1px solid var(--line)}
+ .stack-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+ h2{font-size:clamp(32px,3.5vw,46px);letter-spacing:-.055em}
+ h2 span,.stack-heading a{color:var(--link)}
+ .stack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+ article{padding:21px;display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 5%,var(--paper)),var(--paper));transition:border-color .22s}
+ article:hover,article:focus-within{border-color:var(--tone)}
+ h3,a,li{display:flex;align-items:center}
+ h3{font-weight:710;font-size:17px;letter-spacing:-.035em;gap:10px;line-height:1.3}
+ h3 :global(svg),li :global(svg:not(.brand-icon)),article a{color:var(--tone)}
+ ul{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 22px}
+ li{font-size:13px;letter-spacing:-.01em;font-weight:530;gap:6px;padding:4px 8px;border:1px solid var(--line);background:var(--paper);border-radius:7px}
+ :global(.dark) .brand-icon[fill="#181717"],:global(.dark) .brand-icon[fill="#22314E"],:global(.dark) .brand-icon[fill="#000000"]{fill:var(--ink)}
+ a{font-size:14px;font-weight:620;gap:6px;width:fit-content}
+ article a{font-size:13px;margin-top:auto}
+ a :global(svg){transition:transform .2s;flex:none}
+ a:hover :global(svg){transform:translate(2px,-2px)}
+ a:hover{text-decoration:underline}
+ #tech-stack.compact{scroll-margin-top:76px;border-top:1px solid var(--line);padding-top:36px}
+ .compact .stack-grid{gap:26px 20px}
+ .compact article{padding:0;border:0;background:none}
+ .compact ul{margin:12px 0 0}
+ .compact h3{font-size:16px}
+ .compact h2{font-size:clamp(30px,3.4vw,44px)}
+ @media(max-width:1010px){.stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:670px){.stack-grid{grid-template-columns:1fr}article{padding:17px}#tech-stack{padding:32px 0}ul{margin:15px 0 17px}.compact .stack-grid{gap:22px}}
+</style>

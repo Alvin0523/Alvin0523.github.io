@@ -29,7 +29,7 @@ format:
 \begin{center}
 {\textbf{\Large 黄韦茗}}
 
-m230060@e.ntu.edu.sg | +65 88252349 | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} | \href{https://github.com/Alvin0523}{GitHub} | 中文 (母语)
+m230060@e.ntu.edu.sg | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} | \href{https://github.com/Alvin0523}{GitHub} | 中文 (母语)
 \end{center}
 
 ## 教育背景
@@ -69,6 +69,14 @@ m230060@e.ntu.edu.sg | +65 88252349 | \href{https://www.linkedin.com/in/wongweim
 
 ## 工作与科研经历
 
+**HTX · 具身智能实习生** \hfill \textbf{2026年11月 – 2027年1月}
+
+- 在 RAUS 具身操作团队参与开发 NVIDIA Isaac Lab 策略评估流程。
+
+**南洋理工大学 · 毕业设计** \hfill \textbf{2026年8月 – 至今}
+
+- 研究结合地图信息的视觉语言动作策略，用于长时程机器人任务。
+
 **Mecatron (NTU 水下机器人队)** \hfill \textbf{2024年8月 – 至今}
 
 *顾问 | 前队长兼感知组负责人*
@@ -79,28 +87,24 @@ m230060@e.ntu.edu.sg | +65 88252349 | \href{https://www.linkedin.com/in/wongweim
 - **课程与工作坊导师:** 设计并交付涵盖计算机视觉（CNN、YOLO模型部署）与 ROS 2 考核工作坊的技术培训，培训150+名NTU学生，并迎新入职10+名核心感知工程师。
 - **竞赛战绩:** 软件与感知贡献直接助力水下机器人 (AUV) 斩获 **SAUVC 2025 冠军**、**RoboSub 2025 全球十强兼最佳新秀奖** 及 **RoboSub 2026 全球季军**。
 
-**香港科技大学郑家纯机器人研究所 (CKSRI, HKUST)** \hfill \textbf{2026年3月 – 2026年5月}
+**香港科技大学郑家纯机器人研究所 (CKSRI, HKUST)** \hfill \textbf{2026年春季}
 
-*本科研究助理 (RA)* | *Supervised by Prof. Ling Shi (Director, CKSRI)*
+*本科研究助理 (RA)* | *由Ling Shi 教授实验室的博士生 Guangzhi Tian 指导*
 
 - **移动操控机器人系统集成:** 完成搭载 **AgileX Piper 6自由度机械臂** 的 **AgileX Scout Mini 4WD UGV** 移动操控全栈软硬件 Bring-up，配置 `ugv_sdk` C++ CAN 总线通信与 `scout_ros2` 节点生命周期。
 - **无IMU激光里程计与SLAM导航:** 集成 **Richbeam 2D LiDAR** (`Lakibeam_ROS2_Driver`) 与 **`rf2o_laser_odometry`**，在无 IMU 的机器人上实时计算基于距离流的 2D 基座里程计；结合 **Nav2** 与 **反光标记物强度跟踪**，实现亚厘米级基座定位。
 - **MoveIt 2 轨迹规划与公开展示:** 在 Piper 机械臂上开发用于下棋互动的 **MoveIt 2** 运动规划流水线，在 **第二届港科大AI电影节** 现场部署，实现 **<1mm 定位误差**，连续稳定运行 **>8小时**。
 
-**SkyrisAI** \hfill \textbf{2025年12月 – 2026年1月}
+**Ulopia（深圳）** \hfill \textbf{2025年12月 – 2026年1月}
 
 *ROS 架构工程师*
-
-- **ROS 2 系统架构与 Aerostack 集成:** 为自主飞行伴侣机器人架构模块化 ROS 2 软件栈，探索 **Aerostack2** 框架以统一底层飞行控制与高层任务调度。
-- **视觉惯性 SLAM 与 VIO 评估:** 在 Gazebo SITL 仿真中对视觉惯性里程计 (VIO) 与 SLAM 流水线（包括 **VINS-Fusion**）进行基准测试与评估，优化动态飞行姿态下的3D定位精度。
-- **行为树与自主主人追踪:** 编写自定义 **Behavior Tree** 动作节点与状态机逻辑，实现实时主人追踪行为与多层安全保底机制。
 
 \needspace{7\baselineskip}
 **新加坡内政科技局 (HTX)** \hfill \textbf{2025年5月 – 2025年12月}
 
 *人工智能与机器人工程实习生*
 
-- **Jetson–Pixhawk“通用核心”系统架构:** 构建结合 NVIDIA Jetson（高层AI）与 Pixhawk 6C Mini（通过 FastDDS / micro-ROS 桥接 ArduPilot 陆行车）的模块化多领域自主栈，在 UGV、UAV 及 AUV 平台上打造可复用的软硬件基础。
+- 在两台无人地面车上测试 Jetson–Pixhawk 自主系统，并为迁移至无人机及水下机器人设计模块化架构。
 - **NVIDIA Isaac ROS NVBlox 与 Nav2 集成:** 在 Jetson Orin 上配合 Intel RealSense D435i 部署 CUDA 加速的 Isaac ROS **NVBlox**（3D建图达 4.9 FPS，5cm 体素大小，63\% GPU 负载），将实时3D代价图实时流式传输至 **Nav2** 用于基于视觉的避障。
 - **系统瓶颈剖析与遥测:** 使用 **Foxglove Studio** 与 `jetson-stats` 剖析实时 DDS 队列饱和度、序列化延迟与 CUDA 内存争用，为 AGX Orin 迁移确立硬件需求。
 - **智能体AI集成与任务规划:** 集成 NASA JPL **ROSA (ROS Agent)**，实现自然语言认知任务规划与动态 ROS 工具执行，指令调度延迟 <2秒。

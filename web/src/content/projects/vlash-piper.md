@@ -1,6 +1,6 @@
 ---
-title: "VLASH-Piper: Real-Time Async VLA Deployment on Edge"
-summary: Fine-tuned a π0.5 vision-language-action policy for a 6-DOF arm and ran it at 30 Hz on a Jetson AGX Orin with asynchronous inference.
+title: "VLASH-PiPER · Deploying π0.5 on Jetson"
+summary: We used RealSense views of the table and the gripper to run a fine-tuned π0.5 policy on a Jetson AGX Orin. We compared synchronous and asynchronous inference with a 30 Hz arm controller.
 period: Feb 2026 – May 2026
 start: 2026-02-06
 team: Ray
@@ -12,4 +12,4 @@ featured: true
 ---
 
 - Fine-tuned a **π0.5 Vision-Language-Action (VLA)** policy and integrated Hugging Face **LeRobot** (v0.4.1) for AgileX PIPER 6-DOF arm control over CAN bus.
-- Deployed on **NVIDIA Jetson AGX Orin** using multi-threaded async inference (VLASH framework) to decouple camera encoding from model execution, achieving a **30 Hz real-time control loop** (<35 ms latency) for zero-shot tabletop manipulation.
+- Compared synchronous inference with VLASH action overlap. The **30 Hz** rate describes the controller, which consumes a sequence of commands from each policy prediction.

@@ -1,0 +1,10 @@
+Project gallery credits
+VLASH-PiPER photo, media/view_3.jpg
+https://github.com/Alvin0523/vlash-piper/tree/35468b406954f2aa1075766b66a2e0dfff8da7c5
+MDP photo, docs/images/car-task2.jpg
+https://github.com/Alvin0523/mdp/tree/e23e2b4691a88c431f0f8c3815ec4dfb27c5f3fa
+Grasp thumbnail, DISCOVERSE/detected_circle_and_grasp.png
+https://github.com/Alvin0523/grconvnet/tree/478652e0a8256cc975f8b192dfb8857c505d78cf
+TurtleBot3 map, map/comp.pgm encoded as PNG
+https://github.com/Alvin0523/turtle3_exploration/tree/dff87e2ab0fb3b1818eb00f181853d4cb8993c17
+Token compression and brittle star images are schematic illustrations. The flight trace and depth comparison use files credited in lab/SOURCES.txt. Scout and Kraken are illustrative platform renders credited in models/SOURCES.txt.

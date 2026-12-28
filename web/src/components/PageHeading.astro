@@ -1,0 +1,14 @@
+---
+interface Props { title: string }
+const {title}=Astro.props
+---
+<div class="page-heading">
+  <h1>{title}<span>.</span></h1>
+  <p><slot/></p>
+</div>
+<style>
+ .page-heading{padding:var(--page-start) 0 clamp(26px,3vw,42px)}
+ h1{font-size:var(--page-title-size);font-weight:580;letter-spacing:-.064em;line-height:1.07}
+ span{color:var(--sunset)}
+ p{max-width:57ch;font-size:clamp(18px,1.6vw,23px);font-weight:420;line-height:1.48;letter-spacing:-.025em;color:var(--muted);margin-top:16px;text-wrap:pretty}
+</style>

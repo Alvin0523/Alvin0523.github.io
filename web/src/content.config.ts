@@ -35,4 +35,16 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { projects, experience };
+const notes=defineCollection({
+ loader:glob({pattern:'*.md',base:'./src/content/notes'}),
+ schema:z.object({title:z.string(),summary:z.string(),category:z.string(),project:z.string().optional()})
+})
+const publications=defineCollection({
+ loader:glob({pattern:'*.md',base:'./src/content/publications'}),
+ schema:z.object({
+  title:z.string(),authors:z.string(),year:z.number(),venue:z.string(),status:z.enum(['Preprint','Published']),
+  pdf:z.url(),doi:z.url().optional(),code:z.url().optional(),project:z.string().optional(),bibtex:z.string().optional(),
+  visible:z.boolean().default(false)
+ })
+})
+export const collections={projects,experience,notes,publications}

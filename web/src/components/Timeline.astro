@@ -1,0 +1,43 @@
+---
+import {getCollection} from 'astro:content'
+import {url} from '../lib/url'
+const work:Record<string,{description:string,project?:string,link?:string}>={
+ 'htx-2026':{description:'I work on a pipeline for evaluating robot manipulation policies in NVIDIA Isaac Lab.',project:'htx-isaac-lab',link:'Isaac Lab evaluation'},
+ 'fyp':{description:'I’m investigating how a robot can use a map to plan tasks that take many steps.',project:'map-informed-vla',link:'Final-year research'},
+ 'cksri-hkust':{description:'I mounted PiPER on a Scout Mini and developed a tabletop pick-and-place sequence that ran for over eight hours at the HKUST AI Film Festival.',project:'scout-piper-mobile-manipulator',link:'Festival demo'},
+ 'skyrisai':{description:'Shenzhen, China'},
+ 'htx-2025':{description:'I moved a Jetson and RealSense D435i from a TurtleBot3 Burger to a Waveshare tracked robot. A Pixhawk 6C Mini replaced the original controller.',project:'htx-ground-autonomy',link:'Ground autonomy'},
+ 'mecatron':{description:'I led the ten-person perception team and later the 60-member club. I now advise the team on software architecture and technical decisions.',project:'mecatron-fleet',link:'Meet the fleet'}
+}
+const jobs=(await getCollection('experience')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf())
+---
+<ol class="timeline">
+ {jobs.map(({id,data})=>{
+  const item=work[id]
+  return <li id={id}>
+   <small>{data.period}</small>
+   <div>
+    <h3>{data.org}</h3>
+    <strong>{data.role}</strong>
+    <p>{item?.description??data.location} {item?.project&&<a href={url('/projects/'+item.project+'/')}>{item.link} ↗</a>}</p>
+   </div>
+  </li>
+ })}
+</ol>
+<style>
+.timeline{max-width:970px}
+li{position:relative;display:grid;grid-template-columns:172px minmax(0,1fr);gap:24px;padding:0 0 29px 31px;scroll-margin:100px}
+li:before,li:after{content:'';position:absolute}
+li:before{width:1px;left:6px;top:10px;bottom:-10px;background:var(--line)}
+li:last-child:before{display:none}
+li:after{top:6px;left:2px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--ocean)}
+li:first-child:after,li:target:after{background:var(--ocean);box-shadow:0 0 0 4px var(--wash)}
+li:target h3{color:var(--ocean)}
+small{font-size:13px;font-weight:520;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+h3{font-size:19px;letter-spacing:-.03em;line-height:1.3;font-weight:680}
+strong{display:block;font-size:15px;font-weight:560;color:var(--ocean);margin:3px 0 6px}
+p{font-size:14px;color:var(--muted);max-width:73ch;line-height:1.58}
+a{color:var(--link);font-weight:580;white-space:nowrap}
+a:hover{text-decoration:underline}
+@media(max-width:760px){li{display:block;padding-left:24px}small{display:block;margin-bottom:4px}h3{font-size:17px}strong{font-size:14px}}
+</style>

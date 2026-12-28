@@ -6,8 +6,4 @@ export const site = {
     github: 'https://github.com/Alvin0523',
     linkedin: 'https://www.linkedin.com/in/wongweiming',
   },
-  resume: {
-    en: 'Resume_WongWeiMing.pdf',
-    zh: '简历_黄韦茗.pdf',
-  },
 };

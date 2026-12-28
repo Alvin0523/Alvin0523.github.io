@@ -1,0 +1,23 @@
+---
+import {getCollection} from 'astro:content'
+import PageHeading from '../../components/PageHeading.astro'
+import Base from '../../layouts/Base.astro'
+import {url} from '../../lib/url'
+import {notionNotes} from '../../lib/notionNotes.js'
+import '../../styles/journal.css'
+const notes=(await getCollection('notes')).sort((a,b)=>b.id.localeCompare(a.id))
+const linked=await notionNotes({ids:process.env.NOTION_NOTE_IDS||import.meta.env.NOTION_NOTE_IDS,token:process.env.NOTION_TOKEN||import.meta.env.NOTION_TOKEN})
+---
+<Base title="Notes" description="Engineering notes and decisions from Wong Wei Ming’s robotics projects.">
+ <div class="journal">
+  <PageHeading title="Notes">Decisions from the lab, and what changed when the robots left it.</PageHeading>
+  {linked.map(note=><a class="entry" href={note.href} target="_blank" rel="noopener">
+    <small>Notion</small><div><h2>{note.title}</h2><p>Read on Notion ↗</p></div><span>↗</span>
+  </a>)}
+  {notes.map(note=><a class="entry" href={url('/notes/'+note.id+'/')}>
+   <small>{note.data.category}</small>
+   <div><h2>{note.data.title}</h2><p>{note.data.summary}</p></div>
+   <span>→</span>
+  </a>)}
+ </div>
+</Base>

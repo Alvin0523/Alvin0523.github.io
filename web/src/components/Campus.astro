@@ -1,0 +1,40 @@
+---
+const {ntu=false}=Astro.props
+---
+<svg viewBox="0 0 260 146" fill="none" aria-hidden="true" class="campus">
+  <circle cx={ntu?101:177} cy="54" r="40" fill={ntu?'#ffbb67':'#ffbb81'}/>
+  {ntu ? <>
+    <!-- The Hive's stacked, tapered tutorial rooms. -->
+    <path fill="#f4bda0" d="M0 123q45-53 93-20t97-14q40-25 70 12v46H0z"/>
+    <path fill="#a3553d" d="M101 63h126v83H101z"/>
+    {[[172,9,77],[226,36,65],[111,44,69],[164,27,72]].map(([x,y,w],j)=>
+      <g transform={`translate(${x} ${y})`}>
+        {Array.from({length:9},(_,i)=>{
+          const r=(w-i*3.2)/2
+          return <g transform={`translate(0 ${i*14})`}>
+            <path d={`M-${r} 0 Q0 9 ${r} 0 L${r-2} 14Q0 23 -${r-2} 14Z`} fill={['#c66e50','#ef9972','#f8ad80','#ed825b'][j]} stroke="#914931" stroke-width=".9"/>
+            <path d={`M-${r-2} 3 Q0 12 ${r-2} 3 M-${r-3} 6 Q0 15 ${r-3} 6`} stroke="#fff0cf" opacity=".65"/>
+            <path d={`M${r*.4} 4 L${r} 0 L${r-2} 14 L${r*.4} 18Z`} fill="#7a392d" opacity=".21"/>
+          </g>
+        })}
+      </g>)}
+    <path d="M0 147v-6q10-22 34-12q15-44 42-16q23-10 32 15q22-5 31 19M203 146q-1-25 22-22q24-33 35-21v44" fill="#37776c"/>
+    <path d="M41 147q11-38 40-13q17-5 24 13M213 147q8-19 24-15l23-9v24" fill="#165962"/>
+  </> : <>
+    <!-- Clear Water Bay and the HKUST sundial. -->
+    <path fill="#91c9ce" d="M0 89l60-21 32 10 28-14 32 14 21-10 39 7 48-15v40H0z"/>
+    <path fill="#488e9d" d="M0 100l79-9 48-14 25 5 39-6 27 9 42-13v34H0z"/>
+    <path fill="#80d3d0" d="M0 96h260v50H0z"/>
+    <path d="M0 103h99m-40 6h84m62-5h55m-49 6h31M34 119h121" stroke="#fff" stroke-width="1.5"/>
+    <path d="M0 146v-10l151-14 109 4v20" fill="#5dacb0"/>
+    <g transform="rotate(-22 164 80)">
+      <ellipse cx="164" cy="80" rx="22" ry="51" stroke="#8d3929" stroke-width="10"/>
+      <ellipse cx="168" cy="80" rx="22" ry="51" stroke="#e06439" stroke-width="9"/>
+      <ellipse cx="170" cy="80" rx="24" ry="54" stroke="#ffad64" stroke-width="2"/>
+    </g>
+    <path fill="#a83924" d="M99 109L239 43l-49 45-46 3z"/>
+    <path fill="#ff8643" d="M99 109L239 43l-52 37z"/>
+    <path d="M66 45q6-2 10 3q3-6 9-6m7-12q5 0 8 3q2-5 7-5" stroke="#36677d" stroke-width="1.5"/>
+  </>}
+</svg>
+<style>.campus{width:51%;position:absolute;right:0;bottom:0;mask-image:linear-gradient(to right,transparent,#000 31%);pointer-events:none}:global(.dark) .campus{opacity:.77}</style>
