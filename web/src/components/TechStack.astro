@@ -14,7 +14,7 @@ import {url} from '../lib/url'
 const {compact=false} = Astro.props
 const logos:Record<string,SimpleIcon>={
  'Isaac Sim':siNvidia, 'Isaac Lab':siNvidia, 'Isaac ROS':siNvidia,
- LeRobot:siHuggingface,
+ 'Hugging Face LeRobot':siHuggingface,'NVIDIA GR00T N1.7':siNvidia,
  Python:siPython, C:siC, 'C++':siCplusplus, 'ROS 2':siRos,
  PyTorch:siPytorch,OpenCV:siOpencv,
  'NVIDIA Jetson':siNvidia,'Intel RealSense':siIntel,'Raspberry Pi':siRaspberrypi,
@@ -23,7 +23,7 @@ const logos:Record<string,SimpleIcon>={
 const symbols:Record<string,typeof Code>={'PX4 / ArduPilot':Plane,'MAVLink / MAVROS':Network,'MoveIt 2':Robot,'Behavior Trees':Network}
 const groups = [
  {icon:Route,tone:'ocean',title:'Robotics & autonomy',tools:['ROS 2','Nav2','MoveIt 2','Isaac ROS','Behavior Trees','PX4 / ArduPilot','MAVLink / MAVROS','SLAM & sensor fusion'],project:'scout-piper-mobile-manipulator',example:'Replay the festival sequence'},
- {icon:Vision,tone:'iris',title:'Robot learning & vision',tools:['PyTorch','VLA fine-tuning (π0.5, GR00T)','LeRobot','OpenCV'],project:'underwater-da3',example:'Compare depth predictions'},
+ {icon:Vision,tone:'iris',title:'Robot learning & vision',tools:['PyTorch','Hugging Face LeRobot','NVIDIA GR00T N1.7','π0.5','OpenCV'],project:'underwater-da3',example:'Compare depth predictions'},
  {icon:Box,tone:'sunset',title:'Simulation',tools:['Isaac Sim','Isaac Lab','MuJoCo','Gazebo'],project:'grconvnet-grasping',example:'Explore grasp detection'},
  {icon:Cpu,tone:'blue',title:'Hardware',tools:['NVIDIA Jetson','Raspberry Pi','STM32','ESP32','Pixhawk','Intel RealSense','CAN / UART'],project:'vlash-piper',example:'See PiPER run on Jetson'},
  {icon:Terminal,tone:'ocean',title:'Development tools',tools:['Linux','Docker','Pixi','PlatformIO','Git'],project:'mdp-ackermann-car',example:'Explore the MDP code'},
