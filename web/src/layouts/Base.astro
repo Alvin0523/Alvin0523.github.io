@@ -15,6 +15,8 @@ interface Props {
 const { title, description = site.tagline } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const path = Astro.url.pathname;
+const canonical = Astro.site && new URL(path, Astro.site).href;
+const socialImage = Astro.site && new URL(url('/social.jpg'), Astro.site).href;
 const home = path === url('/');
 const gallery = path.startsWith(url('/robots/'));
 const nav = [
@@ -35,6 +37,15 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" href={url("/bot.svg")} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta property="og:image:alt" content="Wong Wei Ming, robot intelligence" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
     <script is:inline>
       // Apply the saved or system theme before paint to avoid a flash.
