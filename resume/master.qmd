@@ -64,7 +64,7 @@ Semester Exchange
 - **Robot Learning & Vision:** PyTorch, VLA fine-tuning, LeRobot, OpenCV
 - **Simulation:** Isaac Sim, Isaac Lab, MuJoCo, Gazebo
 - **Hardware:** NVIDIA Jetson, Raspberry Pi, STM32, ESP32, Pixhawk, Intel RealSense
-- **Tools:** Linux, Docker, Pixi, Git
+- **Tools:** Linux, Docker, Pixi, PlatformIO, Git
 
 ## EXPERIENCE
 
