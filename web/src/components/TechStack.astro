@@ -6,30 +6,28 @@ import Box from '@lucide/astro/icons/box'
 import Cpu from '@lucide/astro/icons/cpu'
 import Terminal from '@lucide/astro/icons/terminal'
 import Arrow from '@lucide/astro/icons/arrow-up-right'
-import {siC,siCplusplus,siPython,siOpenjdk,siPytorch,siHuggingface,siOpencv,siRoboflow,siRos,siNvidia,siRaspberrypi,siStmicroelectronics,siEspressif,siIntel,siGit,siGithub,siDocker,siUbuntu,siLinux,type SimpleIcon} from 'simple-icons'
+import {siC,siCplusplus,siPython,siPytorch,siHuggingface,siOpencv,siRos,siNvidia,siRaspberrypi,siStmicroelectronics,siEspressif,siIntel,siGit,siDocker,siLinux,type SimpleIcon} from 'simple-icons'
 import Plane from '@lucide/astro/icons/plane'
 import Robot from '@lucide/astro/icons/robot-arm'
 import Network from '@lucide/astro/icons/network'
-import Chart from '@lucide/astro/icons/activity'
-import Book from '@lucide/astro/icons/book-open'
 import {url} from '../lib/url'
 const {compact=false} = Astro.props
 const logos:Record<string,SimpleIcon>={
- GitHub:siGithub, CUDA:siNvidia, 'Isaac Sim':siNvidia, 'Isaac Lab':siNvidia, 'Isaac ROS':siNvidia,
- Nvblox:siNvidia,LeRobot:siHuggingface,Trackio:siHuggingface,
- Python:siPython, C:siC, 'C++':siCplusplus, Java:siOpenjdk, 'ROS 2':siRos,
- PyTorch:siPytorch,'Hugging Face':siHuggingface,OpenCV:siOpencv,Roboflow:siRoboflow,
+ 'Isaac Sim':siNvidia, 'Isaac Lab':siNvidia, 'Isaac ROS':siNvidia,
+ LeRobot:siHuggingface,
+ Python:siPython, C:siC, 'C++':siCplusplus, 'ROS 2':siRos,
+ PyTorch:siPytorch,OpenCV:siOpencv,
  'NVIDIA Jetson':siNvidia,'Intel RealSense':siIntel,'Raspberry Pi':siRaspberrypi,
- STM32:siStmicroelectronics,ESP32:siEspressif,Git:siGit,Docker:siDocker,Ubuntu:siUbuntu,Linux:siLinux,
+ STM32:siStmicroelectronics,ESP32:siEspressif,Git:siGit,Docker:siDocker,Linux:siLinux,
 }
-const symbols:Record<string,typeof Code>={ArduPilot:Plane,PX4:Plane,'MoveIt 2':Robot,rmw_zenoh:Network,Zensical:Book,Trackio:Chart}
+const symbols:Record<string,typeof Code>={'PX4 / ArduPilot':Plane,'MoveIt 2':Robot,'Behavior Trees':Network}
 const groups = [
- {icon:Route,tone:'ocean',title:'Robotics & autonomy',tools:['ROS 2','Nav2','MoveIt 2','Isaac ROS','Nvblox','PX4','ArduPilot','rmw_zenoh','SLAM Toolbox','VINS-Fusion'],project:'scout-piper-mobile-manipulator',example:'Replay the festival sequence'},
- {icon:Vision,tone:'iris',title:'AI & computer vision',tools:['PyTorch','OpenCV','LeRobot','CUDA','Hugging Face','YOLO','Roboflow','LoRA'],project:'underwater-da3',example:'Compare depth predictions'},
- {icon:Box,tone:'sunset',title:'Simulation & visualisation',tools:['Isaac Lab','MuJoCo','Gazebo','Isaac Sim','Genesis','Foxglove','Rerun','Trackio'],project:'grconvnet-grasping',example:'Explore grasp detection'},
- {icon:Cpu,tone:'blue',title:'Hardware',tools:['NVIDIA Jetson','Intel RealSense','Pixhawk','STM32','ESP32','Raspberry Pi'],project:'vlash-piper',example:'See PiPER run on Jetson'},
- {icon:Terminal,tone:'ocean',title:'Development tools',tools:['Docker','Linux','Git','Pixi','WSL','Zensical'],project:'mdp-ackermann-car',example:'Explore the MDP code'},
- {icon:Code,tone:'gold',title:'Languages',tools:['Python','C++','C','Java'],project:'mate-rov-brittle-stars',example:'Detect brittle stars in Python'},
+ {icon:Route,tone:'ocean',title:'Robotics & autonomy',tools:['ROS 2','Nav2','MoveIt 2','Isaac ROS','Behavior Trees','PX4 / ArduPilot','SLAM & sensor fusion'],project:'scout-piper-mobile-manipulator',example:'Replay the festival sequence'},
+ {icon:Vision,tone:'iris',title:'Robot learning & vision',tools:['PyTorch','VLA fine-tuning','LeRobot','OpenCV'],project:'underwater-da3',example:'Compare depth predictions'},
+ {icon:Box,tone:'sunset',title:'Simulation',tools:['Isaac Sim','Isaac Lab','MuJoCo','Gazebo'],project:'grconvnet-grasping',example:'Explore grasp detection'},
+ {icon:Cpu,tone:'blue',title:'Hardware',tools:['NVIDIA Jetson','Raspberry Pi','STM32','ESP32','Pixhawk','Intel RealSense'],project:'vlash-piper',example:'See PiPER run on Jetson'},
+ {icon:Terminal,tone:'ocean',title:'Development tools',tools:['Linux','Docker','Pixi','Git'],project:'mdp-ackermann-car',example:'Explore the MDP code'},
+ {icon:Code,tone:'gold',title:'Languages',tools:['Python','C++','C'],project:'mate-rov-brittle-stars',example:'Detect brittle stars in Python'},
 ]
 ---
 <section class:list={{compact}} id="tech-stack" aria-labelledby="stack-title">
