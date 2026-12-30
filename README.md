@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-From `web/`, run `pnpm test` for the Node test suite, `pnpm build` for the static site and `pnpm preview` to serve the build. GitHub Pages builds `main` with Pixi. To check the repository subpath locally, build with `SITE_URL=https://alvin0523.github.io BASE_PATH=/weiming_personal pnpm build`. Use `url()` from `src/lib/url.ts` for internal links.
+From `web/`, run `pnpm test` for the Node test suite, `pnpm build` for the static site and `pnpm preview` to serve the build. GitHub Pages builds `main` with Pixi. To check the production address locally, build with `SITE_URL=https://alvin0523.github.io BASE_PATH= pnpm build`. Use `url()` from `src/lib/url.ts` for internal links.
 
 ## Update the site
 

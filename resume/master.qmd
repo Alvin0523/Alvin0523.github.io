@@ -26,16 +26,17 @@ format:
 \begin{center}
 {\textbf{WONG WEI MING}}
 
-m230060@e.ntu.edu.sg | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} | \href{https://github.com/Alvin0523}{GitHub} | Singaporean
+m230060@e.ntu.edu.sg | \href{https://alvin0523.github.io/}{Portfolio} | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} | \href{https://github.com/Alvin0523}{GitHub} | Singaporean
 \end{center}
 
 ## EDUCATION
 
 **Nanyang Technological University (NTU), Singapore** \hfill \textbf{Aug 2023 – May 2027}
 
-- Bachelor of Engineering (Honours), Computer Engineering with Second Major in Data Analytics
-- Honours (Distinction); CGPA: 4.25/5.00 (Current)
-- Relevant Modules (Master List — select ~6 for tailored applications): Data Structures & Algorithms, Algorithm Design & Analysis, Data Science & AI, Operating Systems, Software Engineering, Microprocessor System Design, Linear Algebra, Sensors & Digital Control
+- Bachelor of Engineering (Honours), Computer Engineering
+- Honours (Distinction); CGPA: 4.30/5.00 (Current)
+- Relevant Modules: Data Structures & Algorithms, Algorithm Design & Analysis, Data Science & AI, Operating Systems, Software Engineering, Computer Networks, Microprocessor System Design, Sensors & Digital Control, Linear Algebra, Probability & Statistics
+- Grade A+: Multidisciplinary Design Project, Professional Internship (HTX)
 
 **Hong Kong University of Science and Technology (HKUST), Hong Kong** \hfill \textbf{Jan 2026 – May 2026}
 
@@ -49,16 +50,19 @@ Semester Exchange
 - **NTU President's Research Scholar** (URECA) — Undergraduate Research
 - **Champion** — Singapore AUV Challenge 2025 (International Level)
 - **Top 8**, **Best New All-Rounder** & **City of Irvine Award** — RoboNation RoboSub 2025 (International Level)
+- **Best Project Runner-Up** — HKUST COMP4901D Embedded AI Systems, 2026 (VLASH-Piper)
+- **1st in Task 2** — NTU Multidisciplinary Design Project 2026 (fastest car, 8 s)
 - **Finalist** — HacX @ HTX 2025
 - **Finalist** — NTU Escendo @ Garage EEE 2025 (School Level)
 - **Rank 9** — Ocean Exploration Video Challenge, MATE ROV 2024 (International Level)
+- **Gold Level** — NTU Alphathon 2023 (WorldQuant BRAIN)
 
 ## SKILLS
 
 - **Programming Languages:** Python, C, C++, Java
 - **Robotics & Autonomy:** ROS 2, Isaac ROS, Nav2, NVBlox, MoveIt 2, ArduPilot, PX4, Behavior Trees, SLAM, Sensor Fusion (EKF/UKF), PID Control, rmw_zenoh
-- **AI & Computer Vision:** PyTorch, LeRobot ($\pi_{0.5}$), Hugging Face, YOLO, OpenCV, Roboflow
-- **Simulation & Visualization:** Isaac Sim, Gazebo, MuJoCo, Foxglove, Rerun, Trackio
+- **AI & Computer Vision:** PyTorch, VLA fine-tuning ($\pi_{0.5}$), LoRA, LeRobot, Hugging Face, YOLO, OpenCV, Roboflow
+- **Simulation & Visualization:** Isaac Lab, Isaac Sim, Gazebo, MuJoCo, Foxglove, Rerun, Trackio
 - **Tools & Environments:** Git, Docker, Linux/Ubuntu, WSL, Pixi (Conda/PyPI Package Manager)
 - **Hardware:** NVIDIA Jetson, Raspberry Pi, Holybro Pixhawk, STM32, ESP32, Intel RealSense
 - **Transferable:** Technical Leadership, Systems Thinking, Project Management, Cross-Functional Collaboration
@@ -71,61 +75,62 @@ Semester Exchange
 
 **NTU CCDS · Final Year Project** \hfill \textbf{Aug 2026 – Present}
 
-- Investigating map-informed vision-language-action policies for long-horizon robot tasks with Prof. Yoonchang Sung and Dr. Dikai Liu (NVIDIA).
+*Supervised by Prof. Yoonchang Sung* | *Industry Mentor: Dr. Dikai Liu (NVIDIA)*
+
+- Map-informed **Vision-Language-Action (VLA)** policies for **long-horizon mobile manipulation**, using **spatiotemporal feature maps**.
 
 **Mecatron (NTU Maritime Robotics Team)** \hfill \textbf{Aug 2024 – Present}
 
-*Advisor | Former Mecatron Lead & Perception Team Lead*
+*Advisor (AY26/27) | Team Lead & Perception Lead (AY25/26) | Robotics Software Developer (AY24/25)*
 
-- **Club & Technical Leadership:** Directed a 60-member robotics club as Mecatron Lead while managing a 10-member perception engineering team; currently serving as Advisor guiding technical governance, system architecture design, and internal administration.
-- **System Architecture & Autonomous Planning:** Architected a modular ROS 2 software stack utilizing **BehaviorTree.CPP (C++)** for state machine task sequencing and **Software-in-the-Loop (SITL) simulation**, cutting physical pool debugging time by ~40%.
+- **Club & Technical Leadership:** Directed a 60-member robotics club as Team Lead while managing a 10-member perception engineering team; currently serving as Advisor guiding technical governance, system architecture design, and internal administration.
+- **System Architecture & Autonomous Planning:** Architected a modular ROS 2 software stack utilizing **BehaviorTree.CPP (C++)** for state machine task sequencing and **Software-in-the-Loop (SITL) simulation** to test missions before pool trials.
 - **3D Computer Vision & Perception Pipeline:** Engineered an underwater perception stack combining **YOLO object detection** and **Depth Anything 3** for real-time 3D target localization and visual navigation; conducted stereo vision experiments to enhance spatial perception in low-visibility environments.
 - **Curriculum & Workshop Mentorship:** Designed and delivered technical training covering Computer Vision (CNNs, YOLO model deployment) and ROS 2 probation workshops, training 150+ NTU students and onboarding 10+ core perception engineers.
-- **Competition Track Record:** Software and perception contributions directly powered the AUV to achieve **Champion at SAUVC 2025** and **Top 8, Best New All-Rounder & City of Irvine Award at RoboSub 2025**.
+- **Competition Track Record:** Core software team member, working on software and perception for the AUV that won **SAUVC 2025 (Champion)** and placed **Top 8 at RoboSub 2025**, with **Best New All-Rounder & City of Irvine Award**.
 
-**Cheng Kar-Shun Robotics Institute (CKSRI), HKUST** \hfill \textbf{Spring 2026}
+**Cheng Kar-Shun Robotics Institute (CKSRI), HKUST** \hfill \textbf{Feb 2026 – May 2026}
 
 *Undergraduate Research Assistant* | *Guided by PhD researcher Guangzhi Tian in Prof. Ling Shi’s lab*
 
 - **Mobile Manipulator System Integration:** Executed full-stack hardware-software bring-up for an **AgileX Scout Mini 4WD UGV** mounted with an **AgileX Piper 6-DOF arm**, configuring `ugv_sdk` C++ CAN bus communication and `scout_ros2` node lifecycles.
 - **IMU-Free Laser Odometry & SLAM Navigation:** Integrated **Richbeam 2D LiDAR** (`Lakibeam_ROS2_Driver`) with **`rf2o_laser_odometry`** to compute real-time range-flow 2D base odometry on an IMU-less robot; combined with **Nav2** and **reflective marker intensity tracking** for precise base positioning.
-- **MoveIt 2 Trajectory Planning & Public Showcase:** Engineered a **MoveIt 2** motion planning pipeline on the Piper arm for interactive chess playing, deploying the system live at the **2nd HKUST AI Film Festival** for **8+ hours of continuous live operation**.
+- **MoveIt 2 Pick-and-Place & Public Showcase:** Built a **MoveIt 2** pipeline for the Piper arm to pick and place ball-shaped chess pieces in a set sequence, with a 1 mm position tolerance. Ran live at the **2nd HKUST AI Film Festival** for **8+ hours**.
 
-**Ulopia, Shenzhen** \hfill \textbf{Dec 2025 – Jan 2026}
+**Ulupia, Shenzhen** \hfill \textbf{Dec 2025 – Jan 2026}
 
-*ROS Developer Intern*
+*Robotics Engineer Intern (ROS Architecture & Perception)*
 
 \needspace{7\baselineskip}
 **Home Team Science & Technology Agency (HTX)** \hfill \textbf{May 2025 – Dec 2025}
 
 *Artificial Intelligence & Robotics Engineer Intern*
 
-- Tested a modular Jetson–Pixhawk autonomy stack on two UGVs and designed it for transfer to aerial and underwater vehicles.
+- Built a modular Jetson–Pixhawk autonomy stack, moved it from a **TurtleBot3 Burger** to a **Waveshare tracked robot**, and designed it for transfer to aerial and underwater vehicles.
 - **NVIDIA Isaac ROS NVBlox & Nav2 Integration:** Deployed CUDA-accelerated Isaac ROS **NVBlox** (3D mapping at 4.9 FPS, 5cm voxel size, 63% GPU load) on Jetson Orin with Intel RealSense D435i, streaming real-time 3D costmaps into **Nav2** for vision-based obstacle avoidance.
 - **System Bottleneck Profiling & Telemetry:** Profiled real-time DDS queue saturation, serialization latency, and CUDA memory contention using **Foxglove Studio** and `jetson-stats`, establishing hardware requirements for AGX Orin migration.
 - **Agentic AI Integration & Task Planning:** Integrated NASA JPL **ROSA (ROS Agent)** for natural-language cognitive task planning and dynamic ROS tool execution with <2s command dispatch latency.
 
-**National Service (NS), Singapore Armed Forces** \hfill \textbf{Jul 2021 – Present}
+**Machine Learning and Data Analytics Lab, NTU EEE** \hfill \textbf{Oct 2024 – May 2025}
+
+*Robotics Software Developer (Part-time)*
+
+- Team project on drone control (ROS 1, DJI Tello) and YOLOv8 person detection.
+
+**National Service (NS), Singapore Armed Forces** \hfill \textbf{Feb 2021 – May 2023}
 
 *Infantry Officer / Lieutenant (LTA) — HQ TRADOC*
 
-- Currently serving in HQ TRADOC (Headquarters Training & Doctrine Command) for NSman reservist duties, contributing to training transformation, doctrine development, and operational readiness.
+- Now serving as an NSman (reservist) in HQ TRADOC (Headquarters Training & Doctrine Command), contributing to training transformation, doctrine development, and operational readiness.
 - Previously led and commanded an Infantry platoon during full-time NS, managing tactical field operations, personnel safety, and strategic logistics in high-pressure environments.
 
 ## PROJECTS & RESEARCH
-
-**Autonomous Ackermann Robot Car (ROS 2)** | \href{https://github.com/Alvin0523/mdp}{GitHub} \hfill \textbf{Aug 2026 – Oct 2026}
-
-*NTU Multidisciplinary Design Project (MDP)* | *First approved ROS 2 team in NTU MDP*
-
-- Built a ROS 2 Jazzy autonomy stack on Raspberry Pi 4 with **Hybrid A\* / Reeds-Shepp** planning, **LQR** path following, **EKF** localisation and **YOLO** image recognition; ranked **1st in Task 2** (fastest car, 8 s).
-- Wrote STM32F407 firmware with 100 Hz wheel-speed PI control, and used **ros2\_control** so the same code drives both the real car and the Gazebo simulation.
 
 **VLASH-Piper: Real-Time Async VLA Deployment on Edge** | \href{https://github.com/Alvin0523/vlash-piper}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
 
 *HKUST COMP4901D (Embedded AI Systems)* | *Best Project Runner-Up Award*
 
-- Fine-tuned $\pi_{0.5}$ Vision-Language-Action (VLA) policy and integrated Hugging Face LeRobot (v0.4.1) for AgileX PIPER 6-DOF arm control over CAN bus.
+- Fine-tuned a $\pi_{0.5}$ Vision-Language-Action (VLA) policy with LoRA for 50,000 steps on NSCC A100 compute, using 100 teleoperated episodes, and integrated Hugging Face LeRobot (v0.4.1) for AgileX PIPER 6-DOF arm control over CAN bus.
 - Deployed on NVIDIA Jetson AGX Orin with a 30 Hz arm controller. Over 20 real-robot trials each, delay-aware async inference reached **65% task success vs 5%** for the synchronous baseline and cut task time from 153 s to 52 s.
 
 **Underwater DA3: LoRA Fine-Tuning for AUV Depth Estimation** | \href{https://github.com/Alvin0523/Depth-Anything-3-Underwater-Refinement}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
@@ -133,7 +138,7 @@ Semester Exchange
 *HKUST COMP4471 (Deep Learning in Computer Vision)*
 
 - Adapted Depth Anything 3 (DA3) Mono Metric Large model for underwater environments by injecting rank-8 LoRA into DINOv2-L ViT backbone to overcome light attenuation and backscatter.
-- Trained on NVIDIA A100 GPUs using SILog + Sobel gradient loss, reducing **AbsRel error by 59%** and boosting $\delta < 1.25$ accuracy from **0.94% (zero-shot) to 56.8%** on MIMIR-UW SeaFloor benchmark.
+- Trained on NVIDIA A100 GPUs using SILog + Sobel gradient loss, reducing **AbsRel error by 59%** and boosting $\delta < 1.25$ accuracy from **0.94% (zero-shot) to 56.8%** on the unseen MIMIR-UW SeaFloor benchmark (91.0% on the training environment's validation split).
 - Fused per-pixel metric depth with YOLOv11-seg instance masks and SQ-UKF target tracking within a ROS 2 Jazzy AUV 3D localization stack.
 
 **Scaling LLaVA-3D for Large-Scale 3D Scene Understanding** | \href{https://github.com/JunzhangLiu/LLaVA-3D}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
@@ -143,12 +148,12 @@ Semester Exchange
 - Extended LLaVA-3D with plug-in compression strategies (attention-score pruning, spatial K-Means clustering) to improve 3D Large Multimodal Model scalability without retraining base model.
 - Spatial K-Means clustering ($K=512$) reduced token count from **~3,096 to 512** (~6x compression) while boosting ScanQA validation EM@1 accuracy from **46.2% to 48.8%**.
 
-**UAV Trajectory Tracking & Visual-Inertial Odometry Evaluation** | \href{https://github.com/zhangone-smile/UAV-Trajectory-Tracking-VIO-Evaluation}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
+**Singapore Embodied AI Challenge for Manufacturing** | \href{https://github.com/Alvin0523/embodied_ai_2027}{GitHub} \hfill \textbf{Dec 2026 – Present}
 
-*HKUST ELEC5660 (Introduction to Aerial Robotics)*
+*Organised by NTU, A\*STAR and the National Robotics Programme | Simulation track*
 
-- Built ROS 1 Noetic flight-test and evaluation stack for quadrotor UAVs, evaluating motion-capture EKF trajectory tracking across 5 3D flight profiles (circle, cosine, donut, figure-eight).
-- Automated `evo` evaluation pipeline to benchmark VINS-Fusion and visual-EKF odometry drift against reference paths, computing Absolute Position Error (APE) and Relative Pose Error (RPE).
+- Fine-tuning **GR00T N1.7-3B** for the GalBot mobile manipulator on a semiconductor chamber maintenance task: open the lid, swap the disk, wipe the chamber and close it.
+- Scripted training, checkpoint selection and closed-loop evaluation in **Isaac Sim**, and submitted an entry to the simulation track.
 
 **Visual-Language Behavior Planning for Autonomous Underwater Vehicles** \hfill \textbf{Aug 2024 – May 2025}
 
@@ -158,6 +163,39 @@ Semester Exchange
 - Integrated interactive Visual Question Answering (VQA) with **NanoDB Vector Database** to query behavior components and assemble XML **Behavior Trees (BT)** executed via **BehaviorTree.CPP** in ROS 2.
 - Validated end-to-end in SITL simulation and real-pool AUV trials for obstacle detection, obstacle avoidance and basic navigation.
 
+**Autonomous Ackermann Robot Car (ROS 2)** | \href{https://github.com/Alvin0523/mdp}{GitHub} \hfill \textbf{Aug 2026 – Oct 2026}
+
+*NTU Multidisciplinary Design Project (MDP)* | *First approved ROS 2 team in NTU MDP*
+
+- Built a ROS 2 Jazzy autonomy stack on Raspberry Pi 4 with **Hybrid A\* / Reeds-Shepp** planning, **LQR** path following, **EKF** localisation and **YOLO** image recognition; ranked **1st in Task 2** (fastest car, 8 s).
+- Wrote STM32F407 firmware with 100 Hz wheel-speed PI control, and used **ros2\_control** so the same code drives both the real car and the Gazebo simulation.
+
+**Multi-Object Grasping with GR-ConvNet v2** | \href{https://github.com/Alvin0523/grconvnet}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
+
+*HKUST ELEC4260 (Intelligent Robot & Embodied AI)*
+
+- Grasped 10 different objects with an **AIRBOT Play** arm and RealSense D435i, using **GR-ConvNet v2** trained on Jacquard V2.
+- Calibrated the camera to the robot (PnP) and prototyped in **MuJoCo** before running on the real arm.
+
+**Autonomous Frontier Exploration with TurtleBot3** | \href{https://github.com/Alvin0523/turtle3_exploration}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
+
+*HKUST course competition*
+
+- Mapped an unknown indoor arena with a **TurtleBot3 Waffle**, using LiDAR, **SLAM Toolbox**, **Nav2** and a custom frontier-exploration node. Tested in Gazebo, then on the real robot.
+
+**UAV Trajectory Tracking & Visual-Inertial Odometry Evaluation** | \href{https://github.com/zhangone-smile/UAV-Trajectory-Tracking-VIO-Evaluation}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
+
+*HKUST ELEC5660 (Introduction to Aerial Robotics)*
+
+- Built ROS 1 Noetic flight-test and evaluation stack for quadrotor UAVs, evaluating motion-capture EKF trajectory tracking across 5 3D flight profiles (circle, cosine, donut, figure-eight).
+- Automated `evo` evaluation pipeline to benchmark VINS-Fusion and visual-EKF odometry drift against reference paths, computing Absolute Position Error (APE) and Relative Pose Error (RPE).
+
+**Brittle Star Detection, Ocean Exploration Video Challenge** \hfill \textbf{Jun 2024 – Aug 2024}
+
+*Mecatron, MATE ROV 2024 | Ranked 9th internationally*
+
+- Trained **YOLOv10** on real underwater images and synthetic **Unity** data, with sliced inference to catch very small brittle stars in murky footage.
+
 ## LEADERSHIP EXPERIENCE & CO-CURRICULAR ACTIVITIES
 
 **NTU Student Ambassador (COE & CCDS)** \hfill \textbf{Aug 2024 – Present}
@@ -165,6 +203,12 @@ Semester Exchange
 - Represented College of Engineering (COE) and Mecatron robotics team at institutional outreach, open house events, and technical showcases.
 - Planned and conducted programming workshops for 20-30 BIM Scholar Programme students.
 - Served as Sub-committee Member for **CCDS Tech for Good Hackathon 2026**, preparing LangChain workshop content and training materials for ~40 participants.
+
+**Mecatron Workshops** \hfill \textbf{Sep 2024 – Jun 2025}
+
+- Ran hands-on workshops on computer vision, 3D pens and marine robotics, including WorldSkills Singapore and a 3-day secondary school camp using **EDUBoat** kits from my Escendo finalist project.
+
+**CCDS Orientation** — Chief Programmer \hfill \textbf{AY25/26}
 
 **NTU Sports Club** — Programmer \hfill \textbf{Aug 2023 – May 2024}
 
@@ -175,7 +219,7 @@ Semester Exchange
 - **NTU Taekwondo Varsity Team:** Team Member (Aug 2023 – May 2024).
 - **NTU Calisthenics Club:** Active Member (Aug 2023 – Present).
 
-\newpage
+<!-- NOTES: kept in the source, not printed in the PDF
 
 ## FYI — MASTER COPY NOTES & ATS GUIDELINES
 
@@ -187,7 +231,7 @@ Semester Exchange
 
 - **Keyword Matching:** Ensure exact keywords from targeted Job Descriptions (e.g. ROS 2, Isaac ROS, MoveIt 2, PyTorch, C++, Embodied AI, SLAM) are explicitly present in SKILLS, EXPERIENCE, and PROJECTS sections.
 - **Section Headers:** Keep standard heading titles (`EDUCATION`, `EXPERIENCE`, `PROJECTS & RESEARCH`, `SKILLS`, `ACHIEVEMENTS`) for parser compatibility.
-- **Elaboration & Impact Links:** Every project and experience bullet should state the action verb, methodology/tools, and link to concrete results or top achievements listed above (e.g., SAUVC 2025 Champion, Robosub 2025 Top 10, HacX Finalist).
+- **Elaboration & Impact Links:** Every project and experience bullet should state the action verb, methodology/tools, and link to concrete results or top achievements listed above (e.g., SAUVC 2025 Champion, RoboSub 2025 Top 8, HacX Finalist).
 
 **CAO Guidelines Extracted from Reference Slides**
 
@@ -208,3 +252,4 @@ Semester Exchange
   - **Subtitle:** Concise tagline describing project goal (e.g., *"Simulated virtual clothing outfits with AI"*).
   - **Technical Implementation:** Action bullet with tech stack integration (e.g., OpenAI, DALL-E, Stable Diffusion, Python-Telegram-Bot).
   - **Team Leadership & Soft Skills:** Spearheading team directives, optimizing communication, workflow, and morale.
+-->

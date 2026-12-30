@@ -1,8 +1,8 @@
 ---
 org: Cheng Kar-Shun Robotics Institute (CKSRI), HKUST
 role: Undergraduate Research Assistant
-period: Spring 2026
-start: 2026-03-01
+period: Feb 2026 – May 2026
+start: 2026-02-01
 location: Hong Kong
 note: Guided by PhD researcher Guangzhi Tian in Prof. Ling Shi’s lab
 ---

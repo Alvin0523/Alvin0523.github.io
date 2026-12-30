@@ -75,7 +75,8 @@ m230060@e.ntu.edu.sg | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} 
 
 **南洋理工大学 · 毕业设计** \hfill \textbf{2026年8月 – 至今}
 
-- 研究结合地图信息的视觉语言动作策略，用于长时程机器人任务。
+- 研究视觉语言动作（VLA）策略如何利用三维地图完成长时程任务，以 SERF 为基础。
+- 已在仿真中复现 SERF 公开策略（BEHAVIOR-1K 三项任务）；目前研究任务相关地图，根据语言指令只保留任务所需物体。
 
 **Mecatron (NTU 水下机器人队)** \hfill \textbf{2024年8月 – 至今}
 
@@ -95,7 +96,7 @@ m230060@e.ntu.edu.sg | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} 
 - **无IMU激光里程计与SLAM导航:** 集成 **Richbeam 2D LiDAR** (`Lakibeam_ROS2_Driver`) 与 **`rf2o_laser_odometry`**，在无 IMU 的机器人上实时计算基于距离流的 2D 基座里程计；结合 **Nav2** 与 **反光标记物强度跟踪**，实现亚厘米级基座定位。
 - **MoveIt 2 轨迹规划与公开展示:** 在 Piper 机械臂上开发用于下棋互动的 **MoveIt 2** 运动规划流水线，在 **第二届港科大AI电影节** 现场部署，实现 **<1mm 定位误差**，连续稳定运行 **>8小时**。
 
-**Ulopia（深圳）** \hfill \textbf{2025年12月 – 2026年1月}
+**Ulupia（深圳）** \hfill \textbf{2025年12月 – 2026年1月}
 
 *ROS 架构工程师*
 

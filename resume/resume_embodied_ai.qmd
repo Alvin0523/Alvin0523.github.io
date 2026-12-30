@@ -27,7 +27,7 @@ format:
 \begin{center}
 {\textbf{WONG WEI MING}}
 
-m230060@e.ntu.edu.sg | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} | \href{https://github.com/Alvin0523}{GitHub} | Singaporean
+m230060@e.ntu.edu.sg | \href{https://alvin0523.github.io/}{Portfolio} | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} | \href{https://github.com/Alvin0523}{GitHub} | Singaporean
 \end{center}
 
 ## EDUCATION
@@ -59,7 +59,7 @@ Semester Exchange
 - **Programming Languages:** Python, C, C++, Java
 - **Robotics & Autonomy:** ROS 2, Isaac ROS, Nav2, NVBlox, MoveIt 2, ArduPilot, PX4, Behavior Trees, SLAM, Sensor Fusion (EKF/UKF), PID Control, rmw_zenoh
 - **AI & Computer Vision:** PyTorch, LeRobot ($\pi_{0.5}$), Hugging Face, YOLO, OpenCV, Roboflow
-- **Simulation & Visualization:** Isaac Sim, Gazebo, MuJoCo, Foxglove, Rerun, Trackio
+- **Simulation & Visualization:** Isaac Lab, Isaac Sim, Gazebo, MuJoCo, Foxglove, Rerun, Trackio
 - **Tools & Environments:** Git, Docker, Linux/Ubuntu, WSL, Pixi (Conda/PyPI Package Manager)
 - **Hardware:** NVIDIA Jetson, Raspberry Pi, Holybro Pixhawk, STM32, ESP32, Intel RealSense
 - **Transferable:** Technical Leadership, Systems Thinking, Project Management, Cross-Functional Collaboration
@@ -72,7 +72,10 @@ Semester Exchange
 
 **NTU CCDS · Final Year Project** \hfill \textbf{Aug 2026 – Present}
 
-- Investigating map-informed vision-language-action policies for long-horizon robot tasks with Prof. Yoonchang Sung and Dr. Dikai Liu (NVIDIA).
+*Map-Informed VLA for Long-Horizon Robot Tasks* | *Supervised by Prof. Yoonchang Sung* | *Industry Mentor: Dr. Dikai Liu (NVIDIA)*
+
+- Studying how a **Vision-Language-Action (VLA)** policy can use a 3D map to complete long-horizon tasks, building on SERF.
+- Reproduced the released SERF policy on **three BEHAVIOR-1K tasks** in simulation; now developing a **task-dependent map** that uses the language command to keep only the objects a task needs.
 
 **Mecatron (NTU Maritime Robotics Team)** \hfill \textbf{Aug 2024 – Present}
 
@@ -92,9 +95,9 @@ Semester Exchange
 - **IMU-Free Laser Odometry & SLAM Navigation:** Integrated **Richbeam 2D LiDAR** (`Lakibeam_ROS2_Driver`) with **`rf2o_laser_odometry`** to compute real-time range-flow 2D base odometry on an IMU-less robot; combined with **Nav2** and **reflective marker intensity tracking** for precise base positioning.
 - **MoveIt 2 Trajectory Planning & Public Showcase:** Engineered a **MoveIt 2** motion planning pipeline on the Piper arm for interactive chess playing, deploying the system live at the **2nd HKUST AI Film Festival** for **8+ hours of continuous live operation**.
 
-**Ulopia, Shenzhen** \hfill \textbf{Dec 2025 – Jan 2026}
+**Ulupia, Shenzhen** \hfill \textbf{Dec 2025 – Jan 2026}
 
-*ROS Developer Intern*
+*Robotics Engineer Intern (ROS Architecture & Perception)*
 
 \needspace{7\baselineskip}
 **Home Team Science & Technology Agency (HTX)** \hfill \textbf{May 2025 – Dec 2025}
@@ -108,18 +111,11 @@ Semester Exchange
 
 ## PROJECTS & RESEARCH
 
-**Autonomous Ackermann Robot Car (ROS 2)** | \href{https://github.com/Alvin0523/mdp}{GitHub} \hfill \textbf{Aug 2026 – Oct 2026}
-
-*NTU Multidisciplinary Design Project (MDP)* | *First approved ROS 2 team in NTU MDP*
-
-- Built a ROS 2 Jazzy autonomy stack on Raspberry Pi 4 with **Hybrid A\* / Reeds-Shepp** planning, **LQR** path following, **EKF** localisation and **YOLO** image recognition; ranked **1st in Task 2** (fastest car, 8 s).
-- Wrote STM32F407 firmware with 100 Hz wheel-speed PI control, and used **ros2\_control** so the same code drives both the real car and the Gazebo simulation.
-
 **VLASH-Piper: Real-Time Async VLA Deployment on Edge** | \href{https://github.com/Alvin0523/vlash-piper}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
 
 *HKUST COMP4901D (Embedded AI Systems)* | *Best Project Runner-Up Award*
 
-- Fine-tuned $\pi_{0.5}$ Vision-Language-Action (VLA) policy and integrated Hugging Face LeRobot (v0.4.1) for AgileX PIPER 6-DOF arm control over CAN bus.
+- Fine-tuned a $\pi_{0.5}$ Vision-Language-Action (VLA) policy with LoRA for 50,000 steps on NSCC A100 compute, using 100 teleoperated episodes, and integrated Hugging Face LeRobot (v0.4.1) for AgileX PIPER 6-DOF arm control over CAN bus.
 - Deployed on NVIDIA Jetson AGX Orin with a 30 Hz arm controller. Over 20 real-robot trials each, delay-aware async inference reached **65% task success vs 5%** for the synchronous baseline and cut task time from 153 s to 52 s.
 
 **Underwater DA3: LoRA Fine-Tuning for AUV Depth Estimation** | \href{https://github.com/Alvin0523/Depth-Anything-3-Underwater-Refinement}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
@@ -127,7 +123,7 @@ Semester Exchange
 *HKUST COMP4471 (Deep Learning in Computer Vision)*
 
 - Adapted Depth Anything 3 (DA3) Mono Metric Large model for underwater environments by injecting rank-8 LoRA into DINOv2-L ViT backbone to overcome light attenuation and backscatter.
-- Trained on NVIDIA A100 GPUs using SILog + Sobel gradient loss, reducing **AbsRel error by 59%** and boosting $\delta < 1.25$ accuracy from **0.94% (zero-shot) to 56.8%** on MIMIR-UW SeaFloor benchmark.
+- Trained on NVIDIA A100 GPUs using SILog + Sobel gradient loss, reducing **AbsRel error by 59%** and boosting $\delta < 1.25$ accuracy from **0.94% (zero-shot) to 56.8%** on the unseen MIMIR-UW SeaFloor benchmark (91.0% on the training environment's validation split).
 - Fused per-pixel metric depth with YOLOv11-seg instance masks and SQ-UKF target tracking within a ROS 2 Jazzy AUV 3D localization stack.
 
 **Scaling LLaVA-3D for Large-Scale 3D Scene Understanding** | \href{https://github.com/JunzhangLiu/LLaVA-3D}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
@@ -136,6 +132,13 @@ Semester Exchange
 
 - Extended LLaVA-3D with plug-in compression strategies (attention-score pruning, spatial K-Means clustering) to improve 3D Large Multimodal Model scalability without retraining base model.
 - Spatial K-Means clustering ($K=512$) reduced token count from **~3,096 to 512** (~6x compression) while boosting ScanQA validation EM@1 accuracy from **46.2% to 48.8%**.
+
+**Autonomous Ackermann Robot Car (ROS 2)** | \href{https://github.com/Alvin0523/mdp}{GitHub} \hfill \textbf{Aug 2026 – Oct 2026}
+
+*NTU Multidisciplinary Design Project (MDP)* | *First approved ROS 2 team in NTU MDP*
+
+- Built a ROS 2 Jazzy autonomy stack on Raspberry Pi 4 with **Hybrid A\* / Reeds-Shepp** planning, **LQR** path following, **EKF** localisation and **YOLO** image recognition; ranked **1st in Task 2** (fastest car, 8 s).
+- Wrote STM32F407 firmware with 100 Hz wheel-speed PI control, and used **ros2\_control** so the same code drives both the real car and the Gazebo simulation.
 
 **Visual-Language Behavior Planning for Autonomous Underwater Vehicles** \hfill \textbf{Aug 2024 – May 2025}
 
