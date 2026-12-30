@@ -123,7 +123,7 @@ m230060@e.ntu.edu.sg | \href{https://www.linkedin.com/in/wongweiming}{LinkedIn} 
 *港科大 COMP4901D (嵌入式AI系统)* | *最佳项目亚军奖 (Best Project Runner-Up)*
 
 - 微调 $\pi_{0.5}$ 视觉-语言-动作 (VLA) 策略，并集成 Hugging Face LeRobot (v0.4.1) 通过 CAN 总线控制 AgileX PIPER 6自由度机械臂。
-- 部署于 NVIDIA Jetson AGX Orin，采用多线程异步推理（VLASH 框架）解耦图像编码与模型执行，实现 **30Hz 实时控制循环**（<35ms 延迟），支持 Zero-shot 桌面操控。
+- 部署于 NVIDIA Jetson AGX Orin，机械臂控制频率为 30 Hz。各进行 20 次真机测试，延迟感知异步推理的任务成功率为 **65%**，同步基线为 5%；任务耗时由 153 秒降至 52 秒。
 
 **Underwater DA3: 用于 AUV 深度估计的 LoRA 微调** | \href{https://github.com/Alvin0523/Depth-Anything-3-Underwater-Refinement}{GitHub} \hfill \textbf{2026年2月 – 2026年5月}
 

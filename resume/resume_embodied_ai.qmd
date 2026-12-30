@@ -120,7 +120,7 @@ Semester Exchange
 *HKUST COMP4901D (Embedded AI Systems)* | *Best Project Runner-Up Award*
 
 - Fine-tuned $\pi_{0.5}$ Vision-Language-Action (VLA) policy and integrated Hugging Face LeRobot (v0.4.1) for AgileX PIPER 6-DOF arm control over CAN bus.
-- Deployed on NVIDIA Jetson AGX Orin using multi-threaded async inference (VLASH framework) to decouple camera encoding from model execution, achieving a **30Hz real-time control loop** (<35ms latency) for zero-shot tabletop manipulation.
+- Deployed on NVIDIA Jetson AGX Orin with a 30 Hz arm controller. Over 20 real-robot trials each, delay-aware async inference reached **65% task success vs 5%** for the synchronous baseline and cut task time from 153 s to 52 s.
 
 **Underwater DA3: LoRA Fine-Tuning for AUV Depth Estimation** | \href{https://github.com/Alvin0523/Depth-Anything-3-Underwater-Refinement}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
 
