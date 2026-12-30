@@ -18,6 +18,9 @@ const projects = defineCollection({
     // YouTube video id, or a path under public/ for a short MP4/WebM loop
     youtube: z.string().optional(),
     video: z.string().optional(),
+    report: z.url().optional(),
+    // files in public/media; a name without an extension is a .webp image
+    media: z.array(z.object({ file: z.string(), caption: z.string() })).default([]),
     featured: z.boolean().default(false),
     ongoing: z.boolean().default(false),
   }),

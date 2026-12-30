@@ -7,6 +7,9 @@ context: HKUST ELEC5660 Introduction to Aerial Robotics · Prof. Shen Shaojie
 team: Borong and Yi
 tags: [UAV, VIO, VINS-Fusion, EKF, ROS]
 github: https://github.com/zhangone-smile/UAV-Trajectory-Tracking-VIO-Evaluation
+media:
+  - { file: uav-eight.mp4, caption: "Figure-eight flight with EKF tracking" }
+  - { file: uav-vins, caption: "VINS-Fusion odometry against the reference path" }
 ---
 
 - **EKF trajectory tracking** on 5 flight paths (circle, cosine, donut, figure-eight variants), evaluated against motion capture with `evo` (APE/RPE).

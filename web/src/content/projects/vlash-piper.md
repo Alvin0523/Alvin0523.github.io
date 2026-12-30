@@ -9,6 +9,10 @@ award: Best Project Runner-Up Award
 tags: [VLA, π0.5, LeRobot, Jetson AGX Orin, AgileX Piper]
 github: https://github.com/Alvin0523/vlash-piper
 featured: true
+report: https://github.com/Alvin0523/vlash-piper/blob/main/docs/report/report.pdf
+media:
+  - { file: vlash-workcell, caption: "PiPER arm workcell" }
+  - { file: vlash-architecture, caption: "System architecture" }
 ---
 
 ### The problem

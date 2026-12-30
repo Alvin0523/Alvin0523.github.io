@@ -6,6 +6,9 @@ start: 2026-02-01
 context: HKUST course competition
 tags: [ROS 2 Jazzy, SLAM Toolbox, Nav2, Zenoh, Frontier Exploration]
 github: https://github.com/Alvin0523/turtle3_exploration
+media:
+  - { file: turtlebot-arena, caption: "Competition arena with the TurtleBot3" }
+  - { file: turtlebot-rviz, caption: "Live map building in RViz" }
 ---
 
 Competition task: map an unknown indoor arena in the shortest time.

@@ -8,6 +8,9 @@ team: Ray
 tags: [ROS 2, MoveIt 2, Nav2, SLAM Toolbox, AgileX PiPER, Scout Mini]
 github: https://github.com/Alvin0523/agx_arm_ros/tree/3c05081f55730363ee2f32638413bc13238452fa/ai_film
 featured: true
+media:
+  - { file: festival, caption: "Live installation at the 2nd HKUST AI Film Festival" }
+  - { file: piper-moveit, caption: "PiPER arm in RViz with MoveIt 2" }
 ---
 
 ### The mobile prototype

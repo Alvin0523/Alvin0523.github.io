@@ -6,11 +6,15 @@ start: 2024-06-01
 context: Mecatron · MATE ROV 2024
 award: Rank 9 (international)
 tags: [YOLOv10, Computer Vision, Synthetic Data, OpenCV]
+media:
+  - { file: brittle-sliced.mp4, caption: "Detection with sliced inference" }
+  - { file: brittle-full.mp4, caption: "Detection without slicing" }
+github: https://github.com/NTU-Mecatron/materov-additional-challenge
 ---
 
 MATE ROV 2024 Ocean Exploration Video Challenge: detect brittle stars in dark, murky underwater footage. Ranked 9th internationally.
 
-- Trained **YOLOv10** detectors on a mix of real underwater images and synthetic data generated in **Unity**.
+- Trained **YOLOv10** detectors on a mix of real underwater images and synthetic data generated in [Unity](https://github.com/NTU-Mecatron/brittle-stars-unitysim).
 - Augmented the dataset in Roboflow to handle low light and turbidity.
 - Used sliced inference to catch very small brittle stars while keeping inference fast.
 - Built with Python and OpenCV.

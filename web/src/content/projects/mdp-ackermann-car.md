@@ -9,6 +9,9 @@ tags: [ROS 2 Jazzy, Hybrid A*, LQR, EKF, YOLO, STM32, ros2_control]
 github: https://github.com/Alvin0523/mdp
 docs: https://alvin0523.github.io/mdp/
 featured: true
+media:
+  - { file: mdp-car, caption: "The car in its Task 2 setup" }
+  - { file: mdp-sim.mp4, caption: "Task 2 in Gazebo, monitored in Foxglove" }
 ---
 
 An Ackermann-steered robot car that reads image cards placed around an arena, then races round obstacles back to its carpark. We were the **first approved ROS 2 team in NTU MDP**.

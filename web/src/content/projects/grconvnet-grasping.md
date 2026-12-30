@@ -6,6 +6,10 @@ start: 2026-02-03
 context: HKUST ELEC4260 course competition
 tags: [Grasping, GR-ConvNet, RGB-D, MuJoCo, Calibration]
 github: https://github.com/Alvin0523/grconvnet
+media:
+  - { file: grasp-puck, caption: "Real-arm test with a puck" }
+  - { file: grasp-box, caption: "Real-arm test with a box" }
+  - { file: grasp-detection, caption: "Grasp detection in simulation" }
 ---
 
 Course competition: pick up 10 different objects with a robot arm.

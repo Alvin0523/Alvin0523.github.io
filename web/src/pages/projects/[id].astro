@@ -3,6 +3,7 @@ import Rig from '../../components/Rig.astro'
 import Demos from "../../components/Demos.svelte";
 import {demos} from "../../lib/demos.js";
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Media from '../../components/Media.astro';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 
@@ -18,7 +19,7 @@ interface Props {
 import {chapters} from '../../lib/chapters'
 const { project } = Astro.props;
 const viewer=chapters.find(c=>c.project===project.id)
-const { title, summary, period, context, award, team, tags, github, docs, youtube, video, ongoing } = project.data;
+const { title, summary, period, context, award, team, tags, github, docs, youtube, video, ongoing, report, media } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -33,6 +34,7 @@ const { Content } = await render(project);
     {award && <p class="recognition"><a href={url('/about/#awards')}>{award} ↗</a></p>}
     <div class="resources">
       {viewer && <a href={url('/robots/#'+viewer.id)}>{'View '+viewer.name+' in 3D'} ↗</a>}
+      {report && <a href={report}>Report (PDF) ↗</a>}
       {docs && <a href={docs}>Documentation ↗</a>}
       {github && <a href={github}>Code on GitHub ↗</a>}
     </div>
@@ -71,6 +73,7 @@ const { Content } = await render(project);
   <div class="prose prose-zinc mt-8 max-w-none dark:prose-invert prose-code:before:content-none prose-code:after:content-none">
     <Content />
   </div>
+  {media.length>0 && <Media items={media}/>}
 
   <div class="topics">{tags.map(tag=><span>{tag}</span>)}</div>
   <a class="back" href={url('/projects/')}>← All projects</a>

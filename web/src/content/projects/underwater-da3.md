@@ -8,6 +8,10 @@ context: HKUST COMP4471 Deep Learning in Computer Vision
 tags: [Depth Estimation, LoRA, DINOv2, ROS 2, AUV]
 github: https://github.com/Alvin0523/Depth-Anything-3-Underwater-Refinement
 featured: true
+report: https://github.com/Alvin0523/Depth-Anything-3-Underwater-Refinement/blob/main/report/main.pdf
+media:
+  - { file: da3-evaluation, caption: "Evaluating the fine-tuned model on underwater frames" }
+  - { file: da3-localisation, caption: "AUV target localisation demo" }
 ---
 
 ### The problem
