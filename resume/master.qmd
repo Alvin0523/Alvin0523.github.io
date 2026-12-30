@@ -60,10 +60,10 @@ Semester Exchange
 ## SKILLS
 
 - **Languages:** Python, C++, C
-- **Robotics & Autonomy:** ROS 2, Nav2, MoveIt 2, Isaac ROS, Behavior Trees, PX4/ArduPilot, SLAM & sensor fusion
-- **Robot Learning & Vision:** PyTorch, VLA fine-tuning, LeRobot, OpenCV
+- **Robotics & Autonomy:** ROS 2, Nav2, MoveIt 2, Isaac ROS, Behavior Trees, PX4/ArduPilot, MAVLink/MAVROS, SLAM & sensor fusion
+- **Robot Learning & Vision:** PyTorch, VLA fine-tuning ($\pi_{0.5}$, GR00T), LeRobot, OpenCV
 - **Simulation:** Isaac Sim, Isaac Lab, MuJoCo, Gazebo
-- **Hardware:** NVIDIA Jetson, Raspberry Pi, STM32, ESP32, Pixhawk, Intel RealSense
+- **Hardware:** NVIDIA Jetson, Raspberry Pi, STM32, ESP32, Pixhawk, Intel RealSense, CAN/UART
 - **Tools:** Linux, Docker, Pixi, PlatformIO, Git
 
 ## EXPERIENCE

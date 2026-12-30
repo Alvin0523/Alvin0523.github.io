@@ -20,12 +20,12 @@ const logos:Record<string,SimpleIcon>={
  'NVIDIA Jetson':siNvidia,'Intel RealSense':siIntel,'Raspberry Pi':siRaspberrypi,
  STM32:siStmicroelectronics,ESP32:siEspressif,Git:siGit,Docker:siDocker,Linux:siLinux,
 }
-const symbols:Record<string,typeof Code>={'PX4 / ArduPilot':Plane,'MoveIt 2':Robot,'Behavior Trees':Network}
+const symbols:Record<string,typeof Code>={'PX4 / ArduPilot':Plane,'MAVLink / MAVROS':Network,'MoveIt 2':Robot,'Behavior Trees':Network}
 const groups = [
- {icon:Route,tone:'ocean',title:'Robotics & autonomy',tools:['ROS 2','Nav2','MoveIt 2','Isaac ROS','Behavior Trees','PX4 / ArduPilot','SLAM & sensor fusion'],project:'scout-piper-mobile-manipulator',example:'Replay the festival sequence'},
- {icon:Vision,tone:'iris',title:'Robot learning & vision',tools:['PyTorch','VLA fine-tuning','LeRobot','OpenCV'],project:'underwater-da3',example:'Compare depth predictions'},
+ {icon:Route,tone:'ocean',title:'Robotics & autonomy',tools:['ROS 2','Nav2','MoveIt 2','Isaac ROS','Behavior Trees','PX4 / ArduPilot','MAVLink / MAVROS','SLAM & sensor fusion'],project:'scout-piper-mobile-manipulator',example:'Replay the festival sequence'},
+ {icon:Vision,tone:'iris',title:'Robot learning & vision',tools:['PyTorch','VLA fine-tuning (π0.5, GR00T)','LeRobot','OpenCV'],project:'underwater-da3',example:'Compare depth predictions'},
  {icon:Box,tone:'sunset',title:'Simulation',tools:['Isaac Sim','Isaac Lab','MuJoCo','Gazebo'],project:'grconvnet-grasping',example:'Explore grasp detection'},
- {icon:Cpu,tone:'blue',title:'Hardware',tools:['NVIDIA Jetson','Raspberry Pi','STM32','ESP32','Pixhawk','Intel RealSense'],project:'vlash-piper',example:'See PiPER run on Jetson'},
+ {icon:Cpu,tone:'blue',title:'Hardware',tools:['NVIDIA Jetson','Raspberry Pi','STM32','ESP32','Pixhawk','Intel RealSense','CAN / UART'],project:'vlash-piper',example:'See PiPER run on Jetson'},
  {icon:Terminal,tone:'ocean',title:'Development tools',tools:['Linux','Docker','Pixi','PlatformIO','Git'],project:'mdp-ackermann-car',example:'Explore the MDP code'},
  {icon:Code,tone:'gold',title:'Languages',tools:['Python','C++','C'],project:'mate-rov-brittle-stars',example:'Detect brittle stars in Python'},
 ]
