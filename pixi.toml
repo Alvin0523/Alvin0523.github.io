@@ -5,9 +5,8 @@ platforms = ["linux-64", "osx-arm64"]
 version = "0.1.0"
 
 [tasks]
-# Resume PDFs (Quarto + tectonic)
-resume = { cmd = "quarto render resume_embodied_ai.qmd", cwd = "resume" }
-resume-zh = { cmd = "quarto render resume_embodied_ai_zh.qmd", cwd = "resume" }
+# Master resume PDF (Quarto + tectonic)
+resume = { cmd = "quarto render master.qmd --output Resume_WongWeiMing.pdf", cwd = "resume" }
 
 # Website (Astro + Tailwind, lives in web/)
 install = { cmd = "pnpm install --frozen-lockfile", cwd = "web" }
