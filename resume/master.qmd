@@ -127,7 +127,7 @@ Semester Exchange
 
 **VLASH-Piper: Real-Time Async VLA Deployment on Edge** | \href{https://github.com/Alvin0523/vlash-piper}{GitHub} \hfill \textbf{Feb 2026 – May 2026}
 
-*HKUST COMP4901D (Embedded AI Systems)* | *Best Project Runner-Up Award*
+*HKUST COMP4901D (Embedded AI Systems)* | *Team of 2* | *Best Project Runner-Up Award*
 
 - Fine-tuned a $\pi_{0.5}$ Vision-Language-Action (VLA) policy with LoRA for 50,000 steps on NSCC A100 compute, using 100 teleoperated episodes, and integrated Hugging Face LeRobot (v0.4.1) for AgileX PIPER 6-DOF arm control over CAN bus.
 - Deployed on NVIDIA Jetson AGX Orin with a 30 Hz arm controller. Over 20 real-robot trials each, delay-aware async inference reached **65% task success vs 5%** for the synchronous baseline and cut task time from 153 s to 52 s.
@@ -217,38 +217,3 @@ Semester Exchange
 
 - **NTU Taekwondo Varsity Team:** Team Member (Aug 2023 – May 2024).
 - **NTU Calisthenics Club:** Active Member (Aug 2023 – Present).
-
-<!-- NOTES: kept in the source, not printed in the PDF
-
-## FYI — MASTER COPY NOTES & ATS GUIDELINES
-
-**PDF Export Naming Convention**
-
-- Recommended PDF File Name: **`resume_wongweiming(NTU).pdf`**
-
-**Applicant Tracking System (ATS) Optimization Checklist**
-
-- **Keyword Matching:** Ensure exact keywords from targeted Job Descriptions (e.g. ROS 2, Isaac ROS, MoveIt 2, PyTorch, C++, Embodied AI, SLAM) are explicitly present in SKILLS, EXPERIENCE, and PROJECTS sections.
-- **Section Headers:** Keep standard heading titles (`EDUCATION`, `EXPERIENCE`, `PROJECTS & RESEARCH`, `SKILLS`, `ACHIEVEMENTS`) for parser compatibility.
-- **Elaboration & Impact Links:** Every project and experience bullet should state the action verb, methodology/tools, and link to concrete results or top achievements listed above (e.g., SAUVC 2025 Champion, RoboSub 2025 Top 8, HacX Finalist).
-
-**CAO Guidelines Extracted from Reference Slides**
-
-- **1. Quantifying Achievements (CAO Slide):**
-  - **Specific Contributions:** Stress quantifiable outcomes in productivity, efficiency, quality, and product performance.
-  - **Metrics Breakdown:** Incorporate numbers, percentages, dollar value, volume, grade, duration, and frequency.
-  - **Duration / Time Period Examples:** *"for a period of 5 months"*, *"for a duration of 8 weeks"*.
-  - **Frequency Examples:** Daily, weekly, bi-monthly, monthly, quarterly, half-yearly, annually.
-
-- **2. Project Work & FYP Structure Template (CAO Slide):**
-  - **Objective:** Describe the objective of the project/FYP in 1–2 sentences.
-  - **Action Taken:** List specific actions taken (e.g., *"Research and compile relevant information for this FYP"*, *"Analyse and evaluate the information gathered"*).
-  - **Testing & Prototyping:** Detail lab testing over defined periods (e.g., *"Conducted laboratory test over a period of 8 weeks and observed the engineering process"*) and prototype creation per engineering specifications.
-  - **Outcomes & Results:** State final outcome, grade, thesis/theory proved, or quantitative performance metric achieved.
-
-- **3. Hackathon Documentation Structure (CAO Slide):**
-  - **Format:** `[Hackathon Name]` | `[Date]`
-  - **Subtitle:** Concise tagline describing project goal (e.g., *"Simulated virtual clothing outfits with AI"*).
-  - **Technical Implementation:** Action bullet with tech stack integration (e.g., OpenAI, DALL-E, Stable Diffusion, Python-Telegram-Bot).
-  - **Team Leadership & Soft Skills:** Spearheading team directives, optimizing communication, workflow, and morale.
--->
