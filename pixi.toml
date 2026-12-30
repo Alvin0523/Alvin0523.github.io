@@ -1,6 +1,6 @@
 [workspace]
 channels = ["conda-forge"]
-name = "weiming_website"
+name = "wongweiming"
 platforms = ["linux-64", "osx-arm64"]
 version = "0.1.0"
 

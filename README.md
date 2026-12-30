@@ -1,6 +1,14 @@
 # Wong Wei Ming’s robotics portfolio
 
+**Live site: [alvin0523.github.io](https://alvin0523.github.io)**
+
 An Astro site about embodied AI, robot learning and autonomous systems. The homepage introduces Wei Ming and highlights selected robots. Individual project pages contain the technical write-ups, simulations and recordings.
+
+## Structure
+
+- `web/`: the Astro site
+- `resume/`: the master résumé (`master.qmd`) and its PDF
+- `tools/`: scripts that prepare the demo data
 
 ## Run locally
 
@@ -20,7 +28,7 @@ Paths below are relative to `web/`.
 
 - Edit profile links in `src/site.ts` and Markdown collections in `src/content/`. The schemas in `src/content.config.ts` cover projects, experience, notes and publications. Research lists papers marked `visible`.
 - Notes work without an API key. To include links to selected public Notion pages, set `NOTION_TOKEN` and comma-separated `NOTION_NOTE_IDS` at build time. Only page titles and public URLs are used. Keep tokens out of Git.
-- To refresh the public CV, print `/cv/` to `public/Wei-Ming-CV.pdf` on A4 with 13 mm margins and browser headers off. The application résumés under `../resume/` remain separate.
+- To refresh the public CV, print `/cv/` to `public/Wei-Ming-CV.pdf` on A4 with 13 mm margins and browser headers off. The master résumé in `../resume/` is separate. Build it with `pixi run resume`.
 - For the homepage carousel, add the model key to `featured` in `src/lib/chapters.ts`, provide the matching mesh and `public/scene/home-<model>.webp`, and check the framing in `src/lib/field.js`. Project start dates determine the display order.
 
 ## Robot gallery
